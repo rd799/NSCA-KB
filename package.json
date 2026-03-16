@@ -1,0 +1,6 @@
+{
+  "name": "nsca-kb",
+  "version": "1.0.0",
+  "description": "NSCA Product Knowledge Base — powered by Gemini AI (free)",
+  "engines": { "node": ">=18" }
+}

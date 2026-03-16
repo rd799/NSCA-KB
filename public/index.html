@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSCA · Product Knowledge Base</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;--bg:#f5f6fa;--bg2:#eef0f6;
+  --c0:#111827;--c1:#1f2937;--c2:#374151;--c3:#6b7280;--c4:#9ca3af;--c5:#d1d5db;--c6:#e5e7eb;--c7:#f3f4f6;
+  --red:#dc2626;--red2:#b91c1c;--rbg:#fef2f2;--rb:#fecaca;
+  --green:#16a34a;--gbg:#f0fdf4;--gb:#bbf7d0;
+  --blue:#2563eb;--bbg:#eff6ff;--bb:#bfdbfe;
+  --amber:#d97706;--abg:#fffbeb;--ab:#fde68a;
+  --indigo:#4f46e5;--ibg:#eef2ff;--ib:#c7d2fe;
+  --r:6px;--r2:10px;--r3:14px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --sh2:0 4px 16px rgba(0,0,0,.1);--sh3:0 12px 40px rgba(0,0,0,.15);
+  --f:'Inter',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+html,body{height:100%;font-family:var(--f);background:var(--bg);color:var(--c0);font-size:13px;-webkit-font-smoothing:antialiased}
+input,select,textarea,button{font-family:var(--f);font-size:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--c5);border-radius:5px}
+
+/* ── TOPBAR ── */
+#tb{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:500;
+  background:var(--c0);display:flex;align-items:center;padding:0 18px;gap:0;
+  border-bottom:2px solid var(--red);
+}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer}
+.logo-m{width:28px;height:28px;background:var(--red);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:600;color:#fff}
+.logo-n{font-size:14px;font-weight:700;color:#fff;letter-spacing:.3px}
+.logo-n sup{font-size:8px;opacity:.5;font-family:var(--fm);margin-left:2px}
+.tb-sep{width:1px;height:18px;background:rgba(255,255,255,.15);margin:0 16px}
+#crumb{display:flex;align-items:center;gap:2px;font-size:11.5px}
+.cb{color:rgba(255,255,255,.5);cursor:pointer;padding:3px 6px;border-radius:4px;transition:color .15s;white-space:nowrap}
+.cb:hover,.cb.on{color:#fff}
+.cs{color:rgba(255,255,255,.25);font-size:10px}
+.tb-sp{flex:1}
+#tb-r{display:flex;align-items:center;gap:8px}
+.tb-pill{display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:9.5px;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:3px 10px}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.tb-b{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:var(--r);font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.7);transition:all .18s}
+.tb-b:hover{background:rgba(255,255,255,.1);color:#fff}
+.tb-b.pri{background:var(--red);border-color:var(--red);color:#fff}.tb-b.pri:hover{background:var(--red2)}
+.tb-b.off{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)}
+
+/* ── LAYOUT ── */
+#lay{display:flex;padding-top:52px;height:100vh}
+
+/* ── SIDEBAR ── */
+#sb{
+  width:220px;flex-shrink:0;background:var(--white);border-right:1px solid var(--c6);
+  display:flex;flex-direction:column;position:fixed;top:52px;left:0;bottom:0;z-index:400;overflow:hidden;
+  box-shadow:2px 0 8px rgba(0,0,0,.04);
+}
+.sb-s{padding:10px 11px;border-bottom:1px solid var(--c6)}
+.sb-si{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--c6);border-radius:var(--r2);padding:6px 9px}
+.sb-si input{border:none;outline:none;background:transparent;color:var(--c0);font-size:11.5px;width:100%}
+.sb-si input::placeholder{color:var(--c4)}
+.sb-lbl{font-family:var(--fm);font-size:9px;font-weight:600;color:var(--c4);text-transform:uppercase;letter-spacing:1.2px;padding:10px 12px 5px}
+#sb-t{flex:1;overflow-y:auto;padding-bottom:8px}
+.si{cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 12px;transition:background .15s;border-left:2px solid transparent}
+.si:hover{background:var(--bg)}
+.si-n{font-size:11.5px;font-weight:600;color:var(--c2);flex:1}
+.si-arr{color:var(--c5);font-size:9px;transition:transform .2s;flex-shrink:0}
+.si-arr.o{transform:rotate(90deg)}
+.sg{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 32px;border-left:2px solid transparent;cursor:pointer;transition:all .15s}
+.sg:hover{background:var(--bg)}
+.sg.on{border-left-color:var(--red);background:var(--rbg)}
+.sg-n{font-size:11px;color:var(--c3);flex:1;transition:color .12s}
+.sg.on .sg-n{color:var(--red);font-weight:600}
+.sg-c{font-family:var(--fm);font-size:9px;background:var(--c7);color:var(--c3);padding:1px 5px;border-radius:3px}
+.sa{display:flex;align-items:center;gap:5px;padding:4px 12px 4px 32px;color:var(--c4);font-size:10.5px;cursor:pointer;transition:color .15s}
+.sa:hover{color:var(--blue)}
+.sb-ft{padding:9px 11px;border-top:1px solid var(--c6)}
+.sb-fb{width:100%;padding:7px;border-radius:var(--r);font-size:10.5px;font-weight:600;cursor:pointer;border:1px solid var(--c5);background:transparent;color:var(--c2);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.sb-fb:hover{background:var(--bg2);color:var(--c0)}
+
+/* ── MAIN ── */
+#main{flex:1;margin-left:220px;overflow-y:auto;background:var(--bg)}
+.page{max-width:1080px;margin:0 auto;padding:24px 22px}
+
+/* ── DASHBOARD ── */
+.hero h1{font-size:20px;font-weight:700;color:var(--c0);letter-spacing:-.3px;margin-bottom:4px}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p{font-size:12px;color:var(--c3);line-height:1.7;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.kpi{background:var(--white);border:1px solid var(--c6);border-radius:var(--r2);padding:15px 17px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi.r::before{background:var(--red)}.kpi.g::before{background:var(--green)}.kpi.b::before{background:var(--blue)}.kpi.a::before{background:var(--amber)}
+.kpi-l{font-family:var(--fm);font-size:8.5px;font-weight:600;color:var(--c3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:7px}
+.kpi-v{font-family:var(--fm);font-size:26px;font-weight:600;color:var(--c0);line-height:1;letter-spacing:-1px}
+.kpi-s{font-size:10px;color:var(--c3);margin-top:3px}
+.shdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;padding-bottom:8px;border-bottom:1px solid var(--c6)}
+.shdr h2{font-size:11px;font-weight:700;color:var(--c2);text-transform:uppercase;letter-spacing:.7px;font-family:var(--fm)}
+.shdr span{font-size:10.5px;color:var(--c3)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:24px}
+.pc{background:var(--white);border:1px solid var(--c6);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.pc:hover{border-color:var(--c4);transform:translateY(-2px);box-shadow:var(--sh2)}
+.pc-img{height:90px;background:linear-gradient(135deg,var(--bg),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pbg{position:absolute;top:6px;right:6px;font-family:var(--fm);font-size:8px;font-weight:600;padding:2px 6px;border-radius:3px;letter-spacing:.4px}
+.pb-d{background:var(--c7);color:var(--c3);border:1px solid var(--c5)}
+.pb-r{background:var(--abg);color:var(--amber);border:1px solid var(--ab)}
+.pb-a{background:var(--gbg);color:var(--green);border:1px solid var(--gb)}
+.pc-b{padding:10px 12px}
+.pcd{font-family:var(--fm);font-size:8.5px;color:var(--c4);margin-bottom:3px}
+.pn{font-size:12px;font-weight:600;color:var(--c0);margin-bottom:8px;line-height:1.4}
+.pp{display:flex;align-items:center;gap:7px}
+.pp-b{flex:1;height:3px;background:var(--c6);border-radius:2px;overflow:hidden}
+.pp-f{height:100%;background:var(--green);border-radius:2px;transition:width .4s}
+.pp-p{font-family:var(--fm);font-size:9px;color:var(--c3);min-width:26px;text-align:right}
+.pc-ft{padding:6px 12px;border-top:1px solid var(--c6);display:flex;justify-content:space-between;font-family:var(--fm);font-size:9px;color:var(--c3);background:var(--bg)}
+.padd{border:2px dashed var(--c5);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:168px;cursor:pointer;transition:all .2s;border-radius:var(--r2)}
+.padd:hover{border-color:var(--red);background:var(--rbg)}
+.padd-i{width:34px;height:34px;border:1.5px solid var(--c5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c4);transition:all .2s}
+.padd:hover .padd-i{border-color:var(--red);color:var(--red);background:var(--rbg)}
+.padd span{font-size:11.5px;font-weight:500;color:var(--c3)}.padd:hover span{color:var(--red)}
+.emp{display:flex;flex-direction:column;align-items:center;padding:60px 20px;text-align:center}
+.emp-i{font-size:38px;margin-bottom:14px;opacity:.3}
+.emp-h{font-size:15px;font-weight:600;color:var(--c1);margin-bottom:7px}
+.emp-p{font-size:12px;color:var(--c3);line-height:1.75;max-width:300px}
+
+/* ── BTN ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--r);font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--c5);background:var(--white);color:var(--c2);transition:all .15s;box-shadow:var(--sh)}
+.btn:hover{background:var(--bg);color:var(--c0)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff;box-shadow:none}.btn.r:hover{background:var(--red2)}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff;box-shadow:none}.btn.g:hover{background:#15803d}
+.btn.b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:none}.btn.b:hover{background:#1d4ed8}
+.btn.sm{padding:4px 10px;font-size:10.5px}
+.btn.xs{padding:3px 8px;font-size:10px}
+
+/* ── DETAIL LAYOUT ── */
+#dw{display:flex;height:calc(100vh - 52px);overflow:hidden}
+#dsb{
+  width:200px;flex-shrink:0;background:var(--white);border-right:1px solid var(--c6);
+  display:flex;flex-direction:column;box-shadow:2px 0 8px rgba(0,0,0,.04);
+}
+.dsb-t{padding:13px 14px;border-bottom:1px solid var(--c6)}
+.dsb-bk{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--c3);cursor:pointer;margin-bottom:10px;transition:color .15s;font-weight:500}.dsb-bk:hover{color:var(--c0)}
+.dsb-n{font-size:12px;font-weight:700;color:var(--c0);line-height:1.4;margin-bottom:2px}
+.dsb-c{font-family:var(--fm);font-size:9px;color:var(--c3)}
+.dsb-pg{padding:10px 14px;border-bottom:1px solid var(--c6)}
+.dsb-pr{display:flex;justify-content:space-between;margin-bottom:5px;font-size:9.5px;color:var(--c3)}
+.dsb-pt{color:var(--green)!important;font-weight:700;font-family:var(--fm)}
+.dsb-tk{height:4px;background:var(--c6);border-radius:2px;overflow:hidden}
+.dsb-fi{height:100%;background:var(--green);border-radius:2px;transition:width .4s}
+#dsb-nav{flex:1;overflow-y:auto;padding:5px 0}
+.dni{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:11.5px;color:var(--c3);cursor:pointer;border-left:2px solid transparent;transition:all .15s;font-weight:500}
+.dni:hover{background:var(--bg);color:var(--c1)}
+.dni.on{border-left-color:var(--red);background:var(--rbg);color:var(--red);font-weight:600}
+.dni.dn .dck{background:var(--green);border-color:var(--green);color:#fff}
+.di{font-size:12px;width:16px;text-align:center;flex-shrink:0}
+.dck{margin-left:auto;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--c5);font-size:7px;display:flex;align-items:center;justify-content:center;color:transparent;transition:all .2s;flex-shrink:0}
+.dsb-ft{padding:10px 13px;border-top:1px solid var(--c6);display:flex;flex-direction:column;gap:6px}
+.dst{width:100%;padding:7px 9px;border:1.5px solid var(--c5);border-radius:var(--r);font-size:11.5px;color:var(--c1);background:var(--white);outline:none;cursor:pointer;font-weight:500}
+.dst:focus{border-color:var(--red)}
+.dsb-action-btn{width:100%;padding:8px;border-radius:var(--r);font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.dsb-action-btn.pdf{background:var(--rbg);border-color:var(--rb);color:var(--red)}.dsb-action-btn.pdf:hover{background:var(--red);color:#fff}
+.dsb-action-btn.save{background:var(--gbg);border-color:var(--gb);color:var(--green)}.dsb-action-btn.save:hover{background:var(--green);color:#fff}
+#dm{flex:1;overflow-y:auto;background:var(--bg);padding:22px}
+
+/* ── SECTION CARD ── */
+.sc{background:var(--white);border:1px solid var(--c6);border-radius:var(--r2);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.sc-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--c6)}
+.sc-hl{display:flex;align-items:center;gap:9px}
+.sc-i{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.sc-i.r{background:var(--rbg);border:1px solid var(--rb)}.sc-i.g{background:var(--gbg);border:1px solid var(--gb)}.sc-i.b{background:var(--bbg);border:1px solid var(--bb)}.sc-i.a{background:var(--abg);border:1px solid var(--ab)}.sc-i.p{background:var(--ibg);border:1px solid var(--ib)}
+.sc-tt{font-family:var(--fm);font-size:10px;font-weight:600;color:var(--c1);letter-spacing:.3px}
+.sc-b{padding:16px}
+.phd{margin-bottom:14px}
+.phd h2{font-size:15px;font-weight:700;color:var(--c0);letter-spacing:-.2px}
+.phd p{font-size:11.5px;color:var(--c3);margin-top:2px}
+
+/* ── FIELDS ── */
+.fg{display:grid;gap:12px}.fg2{grid-template-columns:1fr 1fr}.fg3{grid-template-columns:1fr 1fr 1fr}.fg4{grid-template-columns:1fr 1fr 1fr 1fr}
+.fl label{display:block;font-family:var(--fm);font-size:9px;font-weight:600;color:var(--c3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.fl input,.fl select,.fl textarea{
+  width:100%;padding:8px 10px;border:1.5px solid var(--c5);border-radius:var(--r);font-size:12px;color:var(--c1);
+  background:var(--white);outline:none;transition:border-color .15s;resize:vertical;font-family:inherit;
+}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--red)}
+.fl input::placeholder,.fl textarea::placeholder{color:var(--c4)}
+.fl select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px;appearance:none}
+
+/* ── TABLE ── */
+.dt{width:100%;border-collapse:collapse}
+.dt thead tr{background:var(--bg);border-bottom:1.5px solid var(--c6)}
+.dt th{font-family:var(--fm);font-size:8.5px;font-weight:700;color:var(--c3);padding:8px 11px;text-align:left;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.dt td{padding:7px 11px;border-bottom:1px solid var(--c6);font-size:11.5px;color:var(--c1);vertical-align:middle}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:var(--bg)}
+.dti{border:none;outline:none;background:transparent;color:var(--c0);font-size:11.5px;width:100%;font-family:inherit}
+.dti::placeholder{color:var(--c4)}
+.dtm{font-family:var(--fm)!important;font-size:10px!important;color:var(--c3)!important}
+.addr{width:100%;padding:7px 11px;border:none;background:transparent;font-size:11px;color:var(--c3);font-family:inherit;cursor:pointer;border-top:1px dashed var(--c5);transition:all .15s;text-align:left}
+.addr:hover{background:var(--bbg);color:var(--blue)}
+.dbtn{border:none;background:none;color:var(--c5);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:3px;transition:all .15s;line-height:1}
+.dbtn:hover{color:var(--red);background:var(--rbg)}
+.step-c{background:var(--white);border:1px solid var(--c6);border-radius:var(--r2);overflow:hidden;margin-bottom:10px;box-shadow:var(--sh)}
+.step-h{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--c6)}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--fm)}
+.step-ti{border:none;outline:none;background:transparent;font-size:12px;font-weight:600;color:var(--c0);flex:1}
+.step-b{padding:13px}
+.astep{width:100%;padding:10px;border:2px dashed var(--c5);border-radius:var(--r);background:transparent;font-size:12px;color:var(--c3);cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.astep:hover{border-color:var(--red);color:var(--red);background:var(--rbg)}
+.uz{border:2px dashed var(--c5);border-radius:var(--r2);min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s;background:var(--bg);position:relative;overflow:hidden}
+.uz:hover{border-color:var(--blue);background:var(--bbg)}
+.uz input{display:none}
+.uz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin-top:13px}
+.mi{position:relative;border-radius:var(--r2);overflow:hidden;border:1px solid var(--c6);box-shadow:var(--sh)}
+.mi img{width:100%;height:96px;object-fit:cover;display:block}
+.mdl{position:absolute;top:5px;right:5px;width:20px;height:20px;border:none;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.mdl:hover{background:var(--red)}
+
+/* ── CHIPS / TAGS ── */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+.chip.r{background:var(--rbg);color:var(--red);border:1px solid var(--rb)}
+.chip.g{background:var(--gbg);color:var(--green);border:1px solid var(--gb)}
+.chip.b{background:var(--bbg);color:var(--blue);border:1px solid var(--bb)}
+.chip.a{background:var(--abg);color:var(--amber);border:1px solid var(--ab)}
+
+/* ── AI PANEL ── */
+#aip{
+  position:fixed;right:0;top:52px;bottom:0;width:420px;background:var(--white);
+  border-left:1px solid var(--c6);display:flex;flex-direction:column;z-index:600;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 32px rgba(0,0,0,.12);
+}
+#aip.open{transform:translateX(0)}
+.ahd{height:52px;padding:0 16px;background:var(--c0);border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ahd-i{width:28px;height:28px;background:var(--red);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ahd-n{font-size:13px;font-weight:700;color:#fff}
+.ahd-s{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.45);margin-top:1px}
+.ahd-cl{margin-left:auto;width:26px;height:26px;border:none;background:rgba(255,255,255,.1);border-radius:var(--r);cursor:pointer;color:rgba(255,255,255,.7);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ahd-cl:hover{background:rgba(255,255,255,.18);color:#fff}
+.a-tabs{display:flex;border-bottom:1px solid var(--c6);flex-shrink:0}
+.a-tab{flex:1;padding:9px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--c3);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:4px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.a-tab.on{color:var(--red);border-bottom-color:var(--red);background:var(--rbg)}
+.a-tab:hover:not(.on){color:var(--c1);background:var(--bg)}
+.a-tgt{padding:11px 13px;border-bottom:1px solid var(--c6);flex-shrink:0;background:var(--bg)}
+.a-tgt-l{font-family:var(--fm);font-size:8.5px;font-weight:600;color:var(--c3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:7px}
+.a-chips{display:flex;flex-wrap:wrap;gap:4px}
+.a-chip{padding:3px 9px;border-radius:4px;font-size:10.5px;font-weight:500;cursor:pointer;border:1.5px solid var(--c5);color:var(--c2);background:var(--white);transition:all .15s}
+.a-chip:hover{border-color:var(--c3);color:var(--c0)}
+.a-chip.on{background:var(--rbg);border-color:var(--rb);color:var(--red);font-weight:600}
+.a-chip-new{border-style:dashed;color:var(--c3)}.a-chip-new:hover{border-color:var(--red);color:var(--red)}
+.np-b{background:var(--white);border:1.5px solid var(--c5);border-radius:var(--r2);padding:11px;margin-top:8px;display:none}
+.np-b input,.np-b select{width:100%;padding:6px 9px;border:1.5px solid var(--c5);border-radius:var(--r);font-size:11px;color:var(--c1);background:var(--white);outline:none;margin-bottom:6px;font-family:inherit}
+.np-b input:focus,.np-b select:focus{border-color:var(--red)}
+.a-hints{padding:9px 13px;border-bottom:1px solid var(--c6);flex-shrink:0;display:flex;gap:4px;overflow-x:auto;background:var(--white)}
+.a-hints::-webkit-scrollbar{display:none}
+.a-ht{white-space:nowrap;padding:4px 9px;border-radius:4px;border:1.5px solid var(--c5);background:var(--white);font-size:9.5px;color:var(--c3);cursor:pointer;transition:all .15s;flex-shrink:0}
+.a-ht:hover{border-color:var(--c3);color:var(--c1);background:var(--bg)}
+#a-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.am{display:flex;gap:8px;align-items:flex-start}
+.am.u{flex-direction:row-reverse}
+.am-i{width:27px;height:27px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.am-i.b{background:var(--red);color:#fff}.am-i.u{background:var(--c0);color:#fff;font-size:10px}
+.ab{max-width:88%;padding:9px 12px;border-radius:8px;font-size:11.5px;line-height:1.65;word-break:break-word}
+.ab.b{background:var(--bg);border:1px solid var(--c6);color:var(--c1)}
+.ab.u{background:var(--c0);color:rgba(255,255,255,.9)}
+.ab strong{font-weight:600}
+.ab code{background:var(--c7);padding:1px 5px;border-radius:3px;font-family:var(--fm);font-size:10px;color:var(--red)}
+.a-inp{padding:12px 14px;border-top:1.5px solid var(--c6);flex-shrink:0;background:var(--bg)}
+.a-ti{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--rbg);border:1.5px solid var(--rb);border-radius:var(--r);margin-bottom:8px;font-size:10.5px;display:none}
+.a-ti span{color:var(--c0);font-weight:600;flex:1;font-family:var(--fm);font-size:9.5px}
+.a-ti button{border:none;background:none;color:var(--c3);cursor:pointer;font-size:12px}
+.ata{width:100%;min-height:74px;max-height:140px;resize:vertical;padding:9px 11px;border:1.5px solid var(--c5);border-radius:var(--r2);font-size:12px;color:var(--c1);background:var(--white);outline:none;transition:border-color .15s;line-height:1.6;font-family:var(--f);box-shadow:var(--sh)}
+.ata:focus{border-color:var(--red)}
+.ata::placeholder{color:var(--c4)}
+.a-row{display:flex;gap:7px;margin-top:9px}
+.asnd{flex:1;padding:9px;border:none;border-radius:var(--r);background:var(--red);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s}
+.asnd:hover{background:var(--red2)}.asnd:disabled{opacity:.4;cursor:default}
+.aclr{padding:9px 11px;border:1.5px solid var(--c5);border-radius:var(--r);background:var(--white);color:var(--c3);cursor:pointer;font-size:12px;transition:all .15s}
+.aclr:hover{background:var(--bg);color:var(--c1)}
+.anote{text-align:center;font-family:var(--fm);font-size:9px;color:var(--c4);margin-top:6px}
+
+/* ── DAILY Q ── */
+#dqb{position:fixed;bottom:20px;right:20px;z-index:500;width:48px;height:48px;background:var(--c0);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all .2s;box-shadow:var(--sh3)}
+#dqb:hover{transform:scale(1.08);background:var(--c1)}
+.dqcnt{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:10px;font-size:8px;font-weight:700;padding:2px 5px;font-family:var(--fm);border:2px solid var(--white);display:none}
+#dqp{position:fixed;bottom:78px;right:20px;width:375px;background:var(--white);border:1px solid var(--c6);border-radius:var(--r3);box-shadow:var(--sh3);z-index:499;overflow:hidden;display:none}
+#dqp.open{display:block;animation:dqIn .2s ease}
+@keyframes dqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dqh{padding:13px 15px;background:var(--c0);display:flex;align-items:center;gap:10px}
+.dqt{font-size:13px;font-weight:700;color:#fff}
+.dqs{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.45);margin-top:1px}
+.dqcl{margin-left:auto;width:25px;height:25px;border:none;background:rgba(255,255,255,.1);border-radius:var(--r);cursor:pointer;color:rgba(255,255,255,.7);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.dqcl:hover{color:#fff;background:rgba(255,255,255,.2)}
+.dq-body{padding:14px}
+.dq-pg{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.dq-tk{flex:1;height:3px;background:var(--c6);border-radius:2px;overflow:hidden}
+.dq-fi{height:100%;background:var(--red);border-radius:2px;transition:width .3s}
+.dq-pt{font-family:var(--fm);font-size:9.5px;color:var(--c3);white-space:nowrap}
+.dq-qb{background:var(--bg);border:1px solid var(--c6);border-radius:var(--r2);padding:12px;margin-bottom:12px}
+.dq-ql{font-family:var(--fm);font-size:8px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.dq-qt{font-size:13px;color:var(--c0);font-weight:600;line-height:1.5}
+.dq-qm{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dq-qp{font-family:var(--fm);font-size:9px;color:var(--c3)}
+.dq-qtb{font-family:var(--fm);font-size:8.5px;padding:1px 6px;border-radius:3px;background:var(--c7);border:1px solid var(--c5);color:var(--c3)}
+.dq-ans{width:100%;min-height:65px;resize:none;padding:8px 10px;border:1.5px solid var(--c5);border-radius:var(--r);font-size:12px;color:var(--c1);background:var(--white);outline:none;transition:border-color .15s;line-height:1.55;font-family:var(--f)}
+.dq-ans:focus{border-color:var(--red)}
+.dq-ans::placeholder{color:var(--c4)}
+.dq-bts{display:flex;gap:7px;margin-top:10px}
+.dq-sk{padding:8px 11px;border:1.5px solid var(--c5);border-radius:var(--r);background:var(--white);font-size:11.5px;font-weight:500;cursor:pointer;color:var(--c3);transition:all .15s}
+.dq-sk:hover{color:var(--c1);background:var(--bg)}
+.dq-ok{flex:1;padding:8px;border:none;border-radius:var(--r);background:var(--red);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s}
+.dq-ok:hover{background:var(--red2)}.dq-ok:disabled{opacity:.4;cursor:default}
+.dq-dn{text-align:center;padding:22px 14px}
+.dq-di{font-size:36px;margin-bottom:10px}
+.dq-dt{font-size:14px;font-weight:700;color:var(--c0);margin-bottom:5px}
+.dq-ds{font-size:11.5px;color:var(--c3);line-height:1.65}
+
+/* ── OVERLAY / MODAL ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:800;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.ov.show{display:flex}
+.modal{background:var(--white);border:1px solid var(--c6);border-radius:var(--r3);padding:24px;width:480px;max-width:96vw;box-shadow:var(--sh3);animation:mIn .18s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mhd h3{font-size:15px;font-weight:700;color:var(--c0)}
+.mcl{width:28px;height:28px;border:none;background:var(--bg);border-radius:var(--r);cursor:pointer;color:var(--c3);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mcl:hover{background:var(--c6);color:var(--c1)}
+.mft{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--c6)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;font-size:12px;font-weight:600;padding:10px 20px;border-radius:var(--r2);background:var(--c0);color:#fff;box-shadow:var(--sh3);white-space:nowrap;display:none}
+#toast.show{display:block;animation:tIn .2s ease}
+#toast.ok{background:var(--green)}
+#toast.err{background:var(--red)}
+@keyframes tIn{from{opacity:0;transform:translateX(-50%) translateY(6px)}to{opacity:1;transform:translateX(-50%)}}
+.dots{display:flex;gap:4px;align-items:center;padding:3px 0}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:dp 1.4s infinite}
+.dot:nth-child(2){animation-delay:.17s}.dot:nth-child(3){animation-delay:.34s}
+@keyframes dp{0%,80%,100%{opacity:.2;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
+/* ── LIST VIEW FILTER ── */
+.filter-bar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:15px}
+.fc{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--c5);background:var(--white);color:var(--c3);transition:all .15s}
+.fc:hover,.fc.on{background:var(--c0);border-color:var(--c0);color:#fff}
+
+/* SECTION DIVIDER */
+.sdiv{display:flex;align-items:center;gap:10px;margin:18px 0 12px}
+.sdiv span{font-size:10px;font-weight:700;color:var(--c3);text-transform:uppercase;letter-spacing:.8px;font-family:var(--fm);white-space:nowrap}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--c6)}
+
+/* SPEC GROUP HEADER */
+.spec-grp-hd{background:var(--bg2);padding:6px 11px;font-family:var(--fm);font-size:9px;font-weight:700;color:var(--c3);text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--c6)}
+</style>
+</head>
+<body>
+
+<div id="tb">
+  <div class="logo" onclick="go('dash')">
+    <div class="logo-m">NS</div>
+    <span class="logo-n">NSCA <sup>KB</sup></span>
+  </div>
+  <div class="tb-sep"></div>
+  <div id="crumb"></div>
+  <div class="tb-sp"></div>
+  <div id="tb-r">
+    <div class="tb-pill"><div class="sdot"></div><span id="pc">0 products</span></div>
+    <button class="tb-b" onclick="toggleDQ()" id="dq-tb">🧠 Daily Q</button>
+    <button class="tb-b pri" onclick="toggleAI()" id="ai-tb">🤖 AI Nhập liệu</button>
+  </div>
+</div>
+
+<div id="lay">
+  <div id="sb">
+    <div class="sb-s">
+      <div class="sb-si">
+        <span style="color:var(--c4)">⌕</span>
+        <input id="sbq" placeholder="Tìm nhóm sản phẩm..." oninput="rSB()">
+      </div>
+    </div>
+    <div class="sb-lbl">Nhóm ngành</div>
+    <div id="sb-t"></div>
+    <div class="sb-ft">
+      <button class="sb-fb" onclick="addInd()">＋ Thêm nhóm ngành</button>
+    </div>
+  </div>
+  <div id="main">
+    <div id="v-d" class="page"></div>
+    <div id="v-l" class="page" style="display:none"></div>
+    <div id="v-dt" style="display:none"></div>
+  </div>
+</div>
+
+<!-- AI PANEL -->
+<div id="aip">
+  <div class="ahd">
+    <div class="ahd-i">🤖</div>
+    <div><div class="ahd-n">AI Ingestion Engine</div><div class="ahd-s" id="asub">PASTE → PARSE → POPULATE</div></div>
+    <button class="ahd-cl" onclick="toggleAI()">✕</button>
+  </div>
+  <div class="a-tabs">
+    <button class="a-tab on" id="at0" onclick="setAT('ingest')">📥 Nhập liệu AI</button>
+    <button class="a-tab" id="at1" onclick="setAT('chat')">💬 Hỏi đáp</button>
+  </div>
+  <div class="a-tgt" id="atw">
+    <div class="a-tgt-l">Sản phẩm mục tiêu <span id="a-ok" style="color:var(--green);font-family:var(--fm);font-size:8.5px;display:none">● ĐÃ CHỌN</span></div>
+    <div class="a-chips" id="a-chips"></div>
+    <div class="np-b" id="np-b">
+      <input id="np-n" placeholder="Tên sản phẩm *">
+      <select id="np-i" onchange="rNpG()"><option value="">-- Chọn nhóm ngành --</option></select>
+      <select id="np-g"><option value="">-- Chọn nhóm sản phẩm --</option></select>
+      <div style="display:flex;gap:5px">
+        <button class="btn r" style="flex:1;justify-content:center;font-size:10.5px" onclick="doCrProd()">Tạo & chọn</button>
+        <button class="btn sm" onclick="document.getElementById('np-b').style.display='none'">Hủy</button>
+      </div>
+    </div>
+  </div>
+  <div class="a-hints" id="aht">
+    <button class="a-ht" onclick="sHint('cat')">📄 Catalog PDF</button>
+    <button class="a-ht" onclick="sHint('xls')">📊 Excel/Table</button>
+    <button class="a-ht" onclick="sHint('mail')">📧 Email/Word</button>
+    <button class="a-ht" onclick="sHint('txt')">⚙️ Text thông số</button>
+  </div>
+  <div id="a-msgs"></div>
+  <div class="a-inp">
+    <div class="a-ti" id="a-ti">
+      <span style="color:var(--red);font-family:var(--fm);font-size:8.5px;font-weight:700">TARGET →</span>
+      <span id="a-tn"></span>
+      <button onclick="clrTgt()">✕</button>
+    </div>
+    <textarea class="ata" id="ata" placeholder="Paste nội dung catalog PDF, bảng Excel, email kỹ thuật hoặc thông số sản phẩm..." onkeydown="if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();sendAI()}"></textarea>
+    <div class="a-row">
+      <button class="aclr" onclick="document.getElementById('ata').value=''">⌫ Xóa</button>
+      <button class="asnd" id="asnd" onclick="sendAI()">🚀 Phân tích & Nhập liệu</button>
+    </div>
+    <div class="anote">Ctrl+Enter để gửi nhanh</div>
+  </div>
+</div>
+
+<!-- DQ -->
+<div id="dqb" onclick="toggleDQ()">🧠<span class="dqcnt" id="dqcnt">10</span></div>
+<div id="dqp">
+  <div class="dqh"><span style="font-size:18px">🧠</span><div><div class="dqt">Daily Knowledge Check</div><div class="dqs">10 câu hỏi · AI học từ câu trả lời của bạn</div></div><button class="dqcl" onclick="toggleDQ()">✕</button></div>
+  <div class="dq-body" id="dq-body"></div>
+</div>
+
+<!-- MODAL NEW PROD -->
+<div class="ov" id="mo-new">
+  <div class="modal">
+    <div class="mhd"><h3>➕ Tạo sản phẩm mới</h3><button class="mcl" onclick="closeMo('mo-new')">✕</button></div>
+    <div class="fg fg2" style="gap:12px">
+      <div class="fl"><label>Tên sản phẩm *</label><input id="mn-n" placeholder="vd: Miệng gió nan thẳng chữ T" onkeydown="if(event.key==='Enter')doNew()"></div>
+      <div class="fl"><label>Mã sản phẩm</label><input id="mn-c" placeholder="NSCA-MG-001" style="font-family:var(--fm)"></div>
+    </div>
+    <div class="mft">
+      <button class="btn" onclick="closeMo('mo-new')">Hủy</button>
+      <button class="btn r" onclick="doNew()">Tạo sản phẩm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const DB={
+  industries:[
+    {id:'hvac',icon:'❄️',name:'HVAC & Thông gió',desc:'Hệ thống điều hòa không khí'},
+    {id:'fire',icon:'🔥',name:'Phòng cháy chữa cháy',desc:'Sprinkler, đầu phun, van'},
+    {id:'mep',icon:'⚙️',name:'MEP General',desc:'Cơ điện lạnh tổng hợp'},
+  ],
+  groups:{
+    hvac:[
+      {id:'mieng-gio',name:'Miệng gió (Diffuser/Grille)',badge:'MG',icon:'💨'},
+      {id:'vav',name:'Hộp VAV',badge:'VAV',icon:'📦'},
+      {id:'damper',name:'Van gió (Damper)',badge:'DMP',icon:'🔧'},
+      {id:'duct',name:'Ống gió (Ductwork)',badge:'DCT',icon:'🏭'},
+    ],
+    fire:[
+      {id:'sprinkler',name:'Đầu phun Sprinkler',badge:'SPK',icon:'💧'},
+      {id:'van-fire',name:'Van chữa cháy',badge:'VCC',icon:'🚒'},
+    ],
+    mep:[
+      {id:'bracket',name:'Thanh đỡ MEP',badge:'TDO',icon:'🔩'},
+    ],
+  },
+  products:{},exp:{hvac:true},
+};
+
+// ============================================================
+// TABS — ĐẦY ĐỦ CÁC TRƯỜNG KỸ THUẬT
+// ============================================================
+const TABS=[
+  {id:'overview',l:'Tổng quan',i:'📋'},
+  {id:'specs',l:'Thông số kỹ thuật',i:'⚙️'},
+  {id:'dims',l:'Kích thước & Dung sai',i:'📏'},
+  {id:'material',l:'Vật liệu & Bề mặt',i:'🧱'},
+  {id:'drawings',l:'Bản vẽ & CAD',i:'📐'},
+  {id:'process',l:'Quy trình sản xuất',i:'🏭'},
+  {id:'bom',l:'Vật tư BOM',i:'🔩'},
+  {id:'qc',l:'QC / Kiểm định',i:'✅'},
+  {id:'cert',l:'Chứng chỉ & Tiêu chuẩn',i:'🏅'},
+  {id:'install',l:'Lắp đặt & Bảo trì',i:'🔨'},
+  {id:'media',l:'Media & Hình ảnh',i:'📷'},
+];
+
+let NAV={v:'dash',ind:null,grp:null,prod:null},ATAB='overview';
+let AI_OPEN=false,AI_TAB='ingest',AI_TGT=null,AI_HIST=[];
+let DQ_OPEN=false,DQ_IDX=0,DQ_ANS_CNT=0,DQ_DONE=false,DQ_QS=[];
+
+const uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md=t=>t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+
+function calcPct(p){
+  let s=0,total=11;
+  if(p.name)s++;if(p.overview?.desc)s++;if(p.specs?.length)s++;if(p.dims?.length)s++;
+  if(p.materialData?.base)s++;if(p.drawings?.length)s++;if(p.process?.length)s++;
+  if(p.bom?.length)s++;if(p.qc?.length)s++;if(p.certs?.length)s++;if(p.media?.length)s++;
+  return Math.round(s/total*100);
+}
+const allPs=()=>Object.values(DB.products);
+const grpPs=gid=>allPs().filter(p=>p.group===gid);
+
+function mkP(name,code,grp,ind){
+  return{
+    id:'P'+Date.now(),code:code||'NSCA-'+Date.now().toString().slice(-5),
+    name,status:'draft',group:grp,industry:ind,
+    // Overview
+    overview:{desc:'',app:'',origin:'Việt Nam',model:'',highlights:[]},
+    // Specs
+    specs:[],
+    // Dims
+    dims:[],dimNotes:'',tolerance:'',
+    // Material
+    materialData:{base:'',surface:'',color:'RAL 9010',thickness:'',grade:''},
+    // Drawings
+    drawings:[],
+    // Process
+    process:[],
+    // BOM
+    bom:[],
+    // QC
+    qc:[],qcNotes:'',
+    // Certs
+    certs:[],standards:[],testReports:[],
+    // Install
+    installGuide:'',maintenanceSchedule:'',tools:[],warnings:[],
+    // Media
+    media:[],
+    createdAt:new Date().toISOString(),
+  };
+}
+
+function save(){try{localStorage.setItem('nsca-pro',JSON.stringify({products:DB.products,industries:DB.industries,groups:DB.groups}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('nsca-pro')||'null');if(d){if(d.products)DB.products=d.products;if(d.industries)DB.industries=d.industries;if(d.groups)DB.groups=d.groups;}}catch(e){}}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function go(v,ind,grp,prod){NAV={v,ind:ind||null,grp:grp||null,prod:prod||null};render();}
+function goBk(){if(NAV.v==='det')go('list',NAV.ind,NAV.grp);else go('dash');}
+function render(){
+  document.getElementById('v-d').style.display=NAV.v==='dash'?'':'none';
+  document.getElementById('v-l').style.display=NAV.v==='list'?'':'none';
+  document.getElementById('v-dt').style.display=NAV.v==='det'?'':'none';
+  if(NAV.v==='dash')rDash();if(NAV.v==='list')rList();if(NAV.v==='det')rDet();
+  rSB();rCrumb();rKPI();rAChips();
+}
+function rCrumb(){
+  const ind=DB.industries.find(i=>i.id===NAV.ind);
+  const grp=NAV.grp&&(DB.groups[NAV.ind]||[]).find(g=>g.id===NAV.grp);
+  let h=`<span class="cb ${NAV.v==='dash'?'on':''}" onclick="go('dash')">Dashboard</span>`;
+  if(ind)h+=`<span class="cs">›</span><span class="cb">${ind.icon} ${ind.name}</span>`;
+  if(grp)h+=`<span class="cs">›</span><span class="cb ${NAV.v==='list'?'on':''}" onclick="go('list','${NAV.ind}','${NAV.grp}')">${grp.name}</span>`;
+  if(NAV.v==='det'&&NAV.prod&&DB.products[NAV.prod])h+=`<span class="cs">›</span><span class="cb on" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${DB.products[NAV.prod].name||'Chi tiết'}</span>`;
+  document.getElementById('crumb').innerHTML=h;
+}
+function rKPI(){
+  const ps=allPs();const app=ps.filter(p=>p.status==='approved').length;
+  const avg=ps.length?Math.round(ps.reduce((s,p)=>s+calcPct(p),0)/ps.length):0;
+  const gc=Object.values(DB.groups).flat().length;
+  document.getElementById('pc').textContent=ps.length+' products';
+  const dc=document.getElementById('dqcnt');dc.style.display=ps.length>0?'':'none';
+  if(NAV.v==='dash'){
+    const k=document.querySelector('.kpis');
+    if(k){
+      k.children[0].querySelector('.kpi-v').textContent=ps.length;
+      k.children[0].querySelector('.kpi-s').textContent=`trong ${gc} nhóm`;
+      k.children[1].querySelector('.kpi-v').textContent=app;
+      k.children[1].querySelector('.kpi-s').textContent=`${ps.length?Math.round(app/ps.length*100):0}% tổng số`;
+      k.children[2].querySelector('.kpi-v').innerHTML=avg+'<span style="font-size:13px;opacity:.6">%</span>';
+      k.children[3].querySelector('.kpi-v').textContent=DB.industries.length;
+      k.children[3].querySelector('.kpi-s').textContent=`${gc} nhóm sản phẩm`;
+    }
+  }
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function rSB(){
+  const q=(document.getElementById('sbq').value||'').toLowerCase();
+  let h='';
+  DB.industries.forEach(ind=>{
+    const gs=(DB.groups[ind.id]||[]).filter(g=>!q||g.name.toLowerCase().includes(q)||ind.name.toLowerCase().includes(q));
+    if(q&&!gs.length&&!ind.name.toLowerCase().includes(q))return;
+    const o=DB.exp[ind.id];
+    h+=`<div class="si" onclick="tExp('${ind.id}')"><span style="font-size:13px;width:17px;text-align:center">${ind.icon}</span><span class="si-n">${ind.name}</span><span class="si-arr ${o?'o':''}">▶</span></div>`;
+    if(o){
+      gs.forEach(g=>{const ac=NAV.ind===ind.id&&NAV.grp===g.id;h+=`<div class="sg ${ac?'on':''}" onclick="go('list','${ind.id}','${g.id}')"><span class="sg-n">${g.name}</span><span class="sg-c">${grpPs(g.id).length}</span></div>`;});
+      h+=`<div class="sa" onclick="addGrp('${ind.id}')">＋ Thêm nhóm sản phẩm</div>`;
+    }
+  });
+  document.getElementById('sb-t').innerHTML=h;
+}
+function tExp(id){DB.exp[id]=!DB.exp[id];rSB();}
+function addInd(){const n=prompt('Tên nhóm ngành mới:');if(!n||!n.trim())return;const id='i'+uid();DB.industries.push({id,icon:'🏗️',name:n.trim()});DB.groups[id]=[];DB.exp[id]=true;save();render();}
+function addGrp(iid){const n=prompt('Tên nhóm sản phẩm:');if(!n||!n.trim())return;const g={id:'g'+uid(),name:n.trim(),badge:n.trim().slice(0,3).toUpperCase(),icon:'📦'};if(!DB.groups[iid])DB.groups[iid]=[];DB.groups[iid].push(g);save();render();}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function rDash(){
+  const ps=allPs();const app=ps.filter(p=>p.status==='approved').length;const avg=ps.length?Math.round(ps.reduce((s,p)=>s+calcPct(p),0)/ps.length):0;const gc=Object.values(DB.groups).flat().length;
+  let h=`<div class="hero"><h1>NSCA <em>Knowledge</em> Engine</h1><p>Hệ thống quản lý tri thức sản phẩm kỹ thuật · AI-powered data ingestion · MEP / HVAC / PCCC</p></div>
+  <div class="kpis">
+    <div class="kpi r"><div class="kpi-l">Tổng sản phẩm</div><div class="kpi-v">${ps.length}</div><div class="kpi-s">trong ${gc} nhóm</div></div>
+    <div class="kpi g"><div class="kpi-l">Đã phê duyệt</div><div class="kpi-v">${app}</div><div class="kpi-s">${ps.length?Math.round(app/ps.length*100):0}% tổng số</div></div>
+    <div class="kpi b"><div class="kpi-l">Hoàn thiện TB</div><div class="kpi-v">${avg}<span style="font-size:13px;opacity:.6">%</span></div><div class="kpi-s">dữ liệu kỹ thuật</div></div>
+    <div class="kpi a"><div class="kpi-l">Nhóm ngành</div><div class="kpi-v">${DB.industries.length}</div><div class="kpi-s">${gc} nhóm sản phẩm</div></div>
+  </div>`;
+  if(!ps.length)h+=`<div class="emp"><div class="emp-i">🤖</div><div class="emp-h">Bắt đầu với AI Nhập liệu</div><div class="emp-p">Click <strong>"🤖 AI Nhập liệu"</strong> góc trên phải. Paste dữ liệu từ catalog, Excel, email — AI tự phân tích và điền đúng hạng mục.</div></div>`;
+  DB.industries.forEach(ind=>{
+    const gs=DB.groups[ind.id]||[];if(!gs.length)return;
+    const tot=gs.reduce((s,g)=>s+grpPs(g.id).length,0);
+    h+=`<div style="margin-bottom:26px"><div class="shdr"><h2>${ind.icon} ${ind.name}</h2><span>${gs.length} nhóm · ${tot} sản phẩm</span></div><div class="pgrid">`;
+    gs.forEach(g=>{const gps=grpPs(g.id);const av=gps.length?Math.round(gps.reduce((s,p)=>s+calcPct(p),0)/gps.length):0;h+=`<div class="pc" onclick="go('list','${ind.id}','${g.id}')"><div class="pc-img" style="font-size:26px">${g.icon}<span class="pbg pb-d">${g.badge}</span></div><div class="pc-b"><div class="pcd">${g.badge}</div><div class="pn">${g.name}</div><div class="pp"><div class="pp-b"><div class="pp-f" style="width:${av}%"></div></div><span class="pp-p">${av}%</span></div></div><div class="pc-ft"><span>${gps.length} sản phẩm</span><span>→</span></div></div>`;});
+    h+=`</div></div>`;
+  });
+  document.getElementById('v-d').innerHTML=h;
+}
+
+// ============================================================
+// LIST VIEW
+// ============================================================
+let _lq='',_lf='all';
+function rList(){
+  const ind=DB.industries.find(i=>i.id===NAV.ind);const grp=(DB.groups[NAV.ind]||[]).find(g=>g.id===NAV.grp);
+  if(!ind||!grp){go('dash');return;}
+  let ps=grpPs(NAV.grp);
+  if(_lq)ps=ps.filter(p=>(p.name+p.code).toLowerCase().includes(_lq));
+  if(_lf==='draft')ps=ps.filter(p=>p.status==='draft');
+  if(_lf==='review')ps=ps.filter(p=>p.status==='review');
+  if(_lf==='approved')ps=ps.filter(p=>p.status==='approved');
+  let h=`<button class="btn sm" style="margin-bottom:13px" onclick="go('dash')">← Dashboard</button>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+    <div style="font-size:32px">${grp.icon}</div>
+    <div><div style="font-size:17px;font-weight:700;color:var(--c0)">${grp.name}</div><div style="font-family:var(--fm);font-size:10.5px;color:var(--c3);margin-top:2px">${ind.icon} ${ind.name} · ${grpPs(NAV.grp).length} sản phẩm</div></div>
+    <button class="btn r" style="margin-left:auto" onclick="openMo()">＋ Thêm sản phẩm</button>
+  </div>
+  <div style="display:flex;gap:9px;margin-bottom:14px;align-items:center">
+    <div style="display:flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--c5);border-radius:var(--r2);padding:7px 12px;flex:1;box-shadow:var(--sh)">
+      <span style="color:var(--c4)">⌕</span>
+      <input placeholder="Tìm tên hoặc mã sản phẩm..." value="${esc(_lq)}" oninput="_lq=this.value;rList()" style="border:none;outline:none;background:transparent;color:var(--c0);font-size:12px;width:100%;font-family:inherit">
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="fc ${_lf==='all'?'on':''}" onclick="_lf='all';rList()">Tất cả (${grpPs(NAV.grp).length})</div>
+    <div class="fc ${_lf==='draft'?'on':''}" onclick="_lf='draft';rList()">📝 Draft</div>
+    <div class="fc ${_lf==='review'?'on':''}" onclick="_lf='review';rList()">🔍 Chờ duyệt</div>
+    <div class="fc ${_lf==='approved'?'on':''}" onclick="_lf='approved';rList()">✅ Approved</div>
+  </div>
+  <div class="pgrid">`;
+  ps.forEach(p=>{
+    const pct=calcPct(p);const bc=p.status==='approved'?'pb-a':p.status==='review'?'pb-r':'pb-d';
+    const bt=p.status==='approved'?'✅ APPROVED':p.status==='review'?'🔍 REVIEW':'📝 DRAFT';
+    h+=`<div class="pc" onclick="opnDet('${p.id}')">
+      <div class="pc-img">${p.media&&p.media.length?`<img src="${p.media[0]}" alt="">`:'<span style="font-size:28px">📦</span>'}<span class="pbg ${bc}">${bt}</span></div>
+      <div class="pc-b"><div class="pcd">${p.code||'—'}</div><div class="pn">${p.name}</div>
+      <div class="pp"><div class="pp-b"><div class="pp-f" style="width:${pct}%"></div></div><span class="pp-p">${pct}%</span></div></div>
+      <div class="pc-ft"><span>${new Date(p.createdAt).toLocaleDateString('vi-VN')}</span><span>→ Xem chi tiết</span></div>
+    </div>`;
+  });
+  h+=`<div class="padd" onclick="openMo()"><div class="padd-i">＋</div><span>Tạo sản phẩm mới</span></div></div>`;
+  document.getElementById('v-l').innerHTML=h;
+}
+function openMo(){document.getElementById('mn-n').value='';document.getElementById('mn-c').value='';document.getElementById('mo-new').classList.add('show');setTimeout(()=>document.getElementById('mn-n').focus(),80);}
+function closeMo(id){document.getElementById(id).classList.remove('show');}
+function doNew(){const name=document.getElementById('mn-n').value.trim();const code=document.getElementById('mn-c').value.trim();if(!name)return;const p=mkP(name,code,NAV.grp,NAV.ind);DB.products[p.id]=p;save();closeMo('mo-new');opnDet(p.id);}
+
+// ============================================================
+// DETAIL VIEW
+// ============================================================
+function opnDet(id){NAV.prod=id;NAV.v='det';ATAB='overview';rDet();rCrumb();}
+function rDet(){
+  const p=DB.products[NAV.prod];if(!p)return;
+  const pct=calcPct(p);
+  const done={
+    overview:!!(p.name&&p.overview?.desc),specs:!!(p.specs?.length),
+    dims:!!(p.dims?.length),material:!!(p.materialData?.base),
+    drawings:!!(p.drawings?.length),process:!!(p.process?.length),
+    bom:!!(p.bom?.length),qc:!!(p.qc?.length),
+    cert:!!(p.certs?.length||p.standards?.length),
+    install:!!(p.installGuide),media:!!(p.media?.length),
+  };
+  const navH=TABS.map(t=>`<div class="dni ${ATAB===t.id?'on':''} ${done[t.id]?'dn':''}" onclick="setTab('${t.id}')"><span class="di">${t.i}</span><span style="flex:1">${t.l}</span><span class="dck">${done[t.id]?'✓':''}</span></div>`).join('');
+  document.getElementById('v-dt').innerHTML=`
+  <div id="dw">
+    <div id="dsb">
+      <div class="dsb-t">
+        <div class="dsb-bk" onclick="goBk()">← Danh sách SP</div>
+        <div class="dsb-n">${esc(p.name||'Chưa đặt tên')}</div>
+        <div class="dsb-c">${esc(p.code||'—')}</div>
+      </div>
+      <div class="dsb-pg">
+        <div class="dsb-pr"><span>Hoàn thiện</span><span class="dsb-pt">${pct}%</span></div>
+        <div class="dsb-tk"><div class="dsb-fi" style="width:${pct}%"></div></div>
+      </div>
+      <div id="dsb-nav">${navH}</div>
+      <div class="dsb-ft">
+        <select class="dst" onchange="setSt(this.value)">
+          <option value="draft" ${p.status==='draft'?'selected':''}>📝 Draft</option>
+          <option value="review" ${p.status==='review'?'selected':''}>🔍 Chờ duyệt</option>
+          <option value="approved" ${p.status==='approved'?'selected':''}>✅ Approved</option>
+        </select>
+        <button class="dsb-action-btn save" onclick="toast('✅ Đã lưu dữ liệu!','ok')">💾 Lưu</button>
+        <button class="dsb-action-btn pdf" onclick="toast('🔜 Tính năng xuất PDF A4 sắp ra mắt!','ok')">📄 Xuất PDF A4</button>
+      </div>
+    </div>
+    <div id="dm"></div>
+  </div>`;
+  rTab();
+}
+function setTab(id){ATAB=id;const p=DB.products[NAV.prod];if(!p)return;const pct=calcPct(p);const navH=TABS.map(t=>{const done={overview:!!(p.name&&p.overview?.desc),specs:!!(p.specs?.length),dims:!!(p.dims?.length),material:!!(p.materialData?.base),drawings:!!(p.drawings?.length),process:!!(p.process?.length),bom:!!(p.bom?.length),qc:!!(p.qc?.length),cert:!!(p.certs?.length||p.standards?.length),install:!!(p.installGuide),media:!!(p.media?.length)};return`<div class="dni ${id===t.id?'on':''} ${done[t.id]?'dn':''}" onclick="setTab('${t.id}')"><span class="di">${t.i}</span><span style="flex:1">${t.l}</span><span class="dck">${done[t.id]?'✓':''}</span></div>`;}).join('');document.getElementById('dsb-nav').innerHTML=navH;const f=document.querySelector('.dsb-fi');const pt=document.querySelector('.dsb-pt');if(f)f.style.width=pct+'%';if(pt)pt.textContent=pct+'%';ATAB=id;rTab();}
+function setSt(v){const p=DB.products[NAV.prod];if(p){p.status=v;save();}}
+function fld(k,v){const p=DB.products[NAV.prod];if(!p)return;if(k.includes('.')){const[a,b]=k.split('.');if(!p[a])p[a]={};p[a][b]=v;}else p[k]=v;save();const pct=calcPct(p);const f=document.querySelector('.dsb-fi');const pt=document.querySelector('.dsb-pt');if(f)f.style.width=pct+'%';if(pt)pt.textContent=pct+'%';}
+const ii=k=>`oninput="fld('${k}',this.value)"`;
+const iia=k=>`oninput="fld('${k}',this.value.split('\\n').filter(x=>x.trim()))"`;
+
+function rTab(){
+  const p=DB.products[NAV.prod];if(!p)return;
+  const m=document.getElementById('dm');if(!m)return;
+
+  if(ATAB==='overview') m.innerHTML=rOverview(p);
+  else if(ATAB==='specs') m.innerHTML=rSpecs(p);
+  else if(ATAB==='dims') m.innerHTML=rDims(p);
+  else if(ATAB==='material') m.innerHTML=rMaterial(p);
+  else if(ATAB==='drawings') m.innerHTML=rDrawings(p);
+  else if(ATAB==='process') m.innerHTML=rProcess(p);
+  else if(ATAB==='bom') m.innerHTML=rBOM(p);
+  else if(ATAB==='qc') m.innerHTML=rQC(p);
+  else if(ATAB==='cert') m.innerHTML=rCert(p);
+  else if(ATAB==='install') m.innerHTML=rInstall(p);
+  else if(ATAB==='media') m.innerHTML=rMedia(p);
+}
+
+// ============================================================
+// TAB: OVERVIEW
+// ============================================================
+function rOverview(p){
+  return `<div style="padding:22px;max-width:860px">
+  <div class="phd"><h2>📋 Tổng quan sản phẩm</h2><p>Thông tin cơ bản, mô tả và định danh sản phẩm</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i r">🏷️</div><span class="sc-tt">ĐỊNH DANH SẢN PHẨM</span></div></div>
+    <div class="sc-b">
+      <div class="fg fg2" style="gap:12px">
+        <div class="fl"><label>Tên sản phẩm *</label><input value="${esc(p.name)}" ${ii('name')} placeholder="vd: Miệng gió nan thẳng chữ T"></div>
+        <div class="fl"><label>Mã sản phẩm (Article No.)</label><input value="${esc(p.code)}" ${ii('code')} placeholder="NSCA-MG-001" style="font-family:var(--fm)"></div>
+        <div class="fl"><label>Tên model / Series</label><input value="${esc(p.overview?.model||'')}" ${ii('overview.model')} placeholder="vd: Starduct T-Series SD-200"></div>
+        <div class="fl"><label>Xuất xứ</label><input value="${esc(p.overview?.origin||'Việt Nam')}" ${ii('overview.origin')} placeholder="Việt Nam"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">💬</div><span class="sc-tt">MÔ TẢ & ỨNG DỤNG</span></div></div>
+    <div class="sc-b">
+      <div class="fg" style="gap:12px">
+        <div class="fl"><label>Mô tả ngắn</label><textarea rows="3" ${ii('overview.desc')} placeholder="Mô tả chức năng, cấu tạo, đặc điểm nổi bật...">${esc(p.overview?.desc||'')}</textarea></div>
+        <div class="fl"><label>Ứng dụng / Application</label><textarea rows="2" ${ii('overview.app')} placeholder="Cấp/hồi không khí trong hệ thống thông gió văn phòng, bệnh viện, TTTM...">${esc(p.overview?.app||'')}</textarea></div>
+        <div class="fl"><label>Điểm nổi bật (mỗi dòng 1 điểm)</label>
+          <textarea rows="5" ${iia('overview.highlights')} placeholder="Diện tích thông thoáng đạt ~80%&#10;Cánh nan có thể điều chỉnh góc mở&#10;Sơn tĩnh điện bền màu trên 5 năm&#10;Chống xoắn vặn, chống nứt góc">${esc((p.overview?.highlights||[]).join('\n'))}</textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i a">📷</div><span class="sc-tt">HÌNH ẢNH SẢN PHẨM CHÍNH</span></div></div>
+    <div class="sc-b">
+      <label class="uz" style="min-height:140px">
+        <input type="file" accept="image/*" multiple onchange="upMedia(this)">
+        ${(p.media&&p.media.length)?`<img src="${p.media[0]}" alt="">`:`<span style="font-size:28px;color:var(--c4)">📤</span><span style="font-size:12px;font-weight:500;color:var(--c3)">Click để upload ảnh sản phẩm</span><span style="font-family:var(--fm);font-size:10px;color:var(--c4)">PNG · JPG · WEBP</span>`}
+      </label>
+      ${(p.media&&p.media.length>1)?`<div class="mgrid" style="margin-top:10px">${p.media.slice(1).map((src,i)=>`<div class="mi"><img src="${src}" alt=""><button class="mdl" onclick="dMedia(${i+1})">✕</button></div>`).join('')}</div>`:''} 
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: SPECS — ĐẦY ĐỦ TRƯỜNG KỸ THUẬT
+// ============================================================
+function rSpecs(p){
+  const rows=(p.specs||[]).map((s,i)=>`<tr>
+    <td style="font-family:var(--fm);font-size:8.5px;color:var(--c4)">${i+1}</td>
+    <td><input class="dti" value="${esc(s.group||'')}" placeholder="Nhóm..." oninput="eRow('specs','${s.id}','group',this.value)" style="color:var(--c3);width:90px"></td>
+    <td><input class="dti" value="${esc(s.param)}" placeholder="Tên thông số..." oninput="eRow('specs','${s.id}','param',this.value)"></td>
+    <td><input class="dti" value="${esc(s.value)}" placeholder="Giá trị" oninput="eRow('specs','${s.id}','value',this.value)" style="font-family:var(--fm);font-size:11px"></td>
+    <td><input class="dti" value="${esc(s.unit)}" placeholder="ĐV" style="width:60px;color:var(--c3);font-family:var(--fm)" oninput="eRow('specs','${s.id}','unit',this.value)"></td>
+    <td><input class="dti" value="${esc(s.note)}" placeholder="Ghi chú..." style="color:var(--c3)" oninput="eRow('specs','${s.id}','note',this.value)"></td>
+    <td><button class="dbtn" onclick="dRow('specs','${s.id}')">✕</button></td>
+  </tr>`).join('');
+  return `<div style="padding:22px;max-width:900px">
+  <div class="phd"><h2>⚙️ Thông số kỹ thuật</h2><p>Performance specifications — airflow, pressure, noise, thermal...</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn sm" onclick="addSpecGroup('Lưu lượng & Áp suất')">＋ Lưu lượng & Áp suất</button>
+    <button class="btn sm" onclick="addSpecGroup('Âm thanh')">＋ Âm thanh</button>
+    <button class="btn sm" onclick="addSpecGroup('Nhiệt')">＋ Nhiệt</button>
+    <button class="btn sm" onclick="addSpecGroup('Điện')">＋ Điện</button>
+    <button class="btn sm r" onclick="aRow('specs')">＋ Thêm thông số</button>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i a">📊</div><span class="sc-tt">TECHNICAL SPECS · ${(p.specs||[]).length} entries</span></div><button class="btn sm" onclick="aRow('specs')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.specs||[]).length?`<div class="emp" style="padding:28px"><div class="emp-i" style="font-size:32px;opacity:.25">📊</div><div class="emp-h" style="font-size:13px">Chưa có thông số</div><div class="emp-p">Nhập thủ công hoặc dùng AI Nhập liệu để tự động điền</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>#</th><th>Nhóm</th><th>Thông số</th><th>Giá trị</th><th>Đơn vị</th><th>Ghi chú</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('specs')">＋ Thêm dòng thông số kỹ thuật</button>
+    </div>
+  </div>
+  </div>`;
+}
+function addSpecGroup(grp){
+  const p=DB.products[NAV.prod];if(!p)return;if(!p.specs)p.specs=[];
+  const presets={
+    'Lưu lượng & Áp suất':[{param:'Lưu lượng tối thiểu',unit:'CMH'},{param:'Lưu lượng tối đa',unit:'CMH'},{param:'Áp suất tĩnh',unit:'Pa'},{param:'Diện tích thông thoáng',unit:'%'}],
+    'Âm thanh':[{param:'Mức âm thanh NC',unit:'dB'},{param:'Sound Power Level',unit:'dB(A)'}],
+    'Nhiệt':[{param:'Hệ số truyền nhiệt U',unit:'W/m²K'},{param:'Nhiệt độ làm việc',unit:'°C'}],
+    'Điện':[{param:'Điện áp',unit:'V'},{param:'Công suất',unit:'W'},{param:'Dòng điện',unit:'A'}],
+  };
+  const items=presets[grp]||[];
+  items.forEach(item=>{p.specs.push({id:'r'+uid(),group:grp,param:item.param||'',value:'',unit:item.unit||'',note:''}); });
+  save();rTab();
+}
+
+// ============================================================
+// TAB: KÍCH THƯỚC & DUNG SAI
+// ============================================================
+function rDims(p){
+  const rows=(p.dims||[]).map((d,i)=>`<tr>
+    <td style="font-family:var(--fm);font-size:8.5px;color:var(--c4)">${i+1}</td>
+    <td><input class="dti" value="${esc(d.name)}" placeholder="vd: Chiều rộng (W)" oninput="eRow('dims','${d.id}','name',this.value)"></td>
+    <td><input class="dti" value="${esc(d.nom)}" placeholder="300" oninput="eRow('dims','${d.id}','nom',this.value)" style="font-family:var(--fm);width:80px"></td>
+    <td><input class="dti" value="${esc(d.min)}" placeholder="295" oninput="eRow('dims','${d.id}','min',this.value)" style="font-family:var(--fm);width:80px;color:var(--c3)"></td>
+    <td><input class="dti" value="${esc(d.max)}" placeholder="305" oninput="eRow('dims','${d.id}','max',this.value)" style="font-family:var(--fm);width:80px;color:var(--c3)"></td>
+    <td><input class="dti" value="${esc(d.unit||'mm')}" style="width:50px;font-family:var(--fm);color:var(--c3)" oninput="eRow('dims','${d.id}','unit',this.value)"></td>
+    <td><input class="dti" value="${esc(d.note)}" placeholder="Ghi chú..." style="color:var(--c3)" oninput="eRow('dims','${d.id}','note',this.value)"></td>
+    <td><button class="dbtn" onclick="dRow('dims','${d.id}')">✕</button></td>
+  </tr>`).join('');
+  return `<div style="padding:22px;max-width:900px">
+  <div class="phd"><h2>📏 Kích thước & Dung sai</h2><p>Dimensional data — nominal, min/max tolerance per drawing standard</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn sm" onclick="addDimPreset('mieng-gio')">＋ Preset Miệng gió</button>
+    <button class="btn sm" onclick="addDimPreset('vav')">＋ Preset VAV Box</button>
+    <button class="btn sm" onclick="addDimPreset('damper')">＋ Preset Damper</button>
+    <button class="btn sm r" onclick="aRow('dims')">＋ Thêm kích thước</button>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">📏</div><span class="sc-tt">DIMENSIONS · ${(p.dims||[]).length} entries</span></div><button class="btn sm" onclick="aRow('dims')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.dims||[]).length?`<div class="emp" style="padding:28px"><div class="emp-i" style="font-size:32px;opacity:.25">📏</div><div class="emp-h" style="font-size:13px">Chưa có kích thước</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>#</th><th>Tên kích thước</th><th>Danh nghĩa</th><th>Min</th><th>Max</th><th>ĐV</th><th>Ghi chú</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('dims')">＋ Thêm dòng kích thước</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i p">📝</div><span class="sc-tt">GHI CHÚ DUNG SAI & TIÊU CHUẨN ĐO</span></div></div>
+    <div class="sc-b">
+      <div class="fg fg2" style="gap:12px">
+        <div class="fl"><label>Dung sai chung</label><input value="${esc(p.tolerance||'')}" ${ii('tolerance')} placeholder="vd: ±1mm (chiều dài ≤300mm), ±2mm (>300mm)"></div>
+        <div class="fl"><label>Tiêu chuẩn đo lường</label><input value="${esc(p.dimNotes||'')}" ${ii('dimNotes')} placeholder="vd: TCVN, ISO 2768-m, SMACNA..."></div>
+      </div>
+    </div>
+  </div>
+  </div>`;
+}
+function addDimPreset(type){
+  const p=DB.products[NAV.prod];if(!p)return;if(!p.dims)p.dims=[];
+  const presets={
+    'mieng-gio':[{name:'Chiều rộng mặt ngoài (W)',unit:'mm'},{name:'Chiều cao mặt ngoài (H)',unit:'mm'},{name:'Chiều sâu cổ nối (D)',unit:'mm'},{name:'Bước nan (pitch)',unit:'mm'},{name:'Trọng lượng',unit:'kg'}],
+    'vav':[{name:'Đường kính cổ nối (D)',unit:'mm'},{name:'Chiều dài thân hộp (L)',unit:'mm'},{name:'Chiều cao thân (H)',unit:'mm'},{name:'Trọng lượng tổng',unit:'kg'}],
+    'damper':[{name:'Chiều rộng (W)',unit:'mm'},{name:'Chiều cao (H)',unit:'mm'},{name:'Chiều dày cánh van',unit:'mm'},{name:'Chiều dài trục vận hành',unit:'mm'},{name:'Trọng lượng',unit:'kg'}],
+  };
+  (presets[type]||[]).forEach(d=>{p.dims.push({id:'r'+uid(),name:d.name,nom:'',min:'',max:'',unit:d.unit||'mm',note:''}); });
+  save();rTab();
+}
+
+// ============================================================
+// TAB: VẬT LIỆU & BỀ MẶT
+// ============================================================
+function rMaterial(p){
+  const md2=p.materialData||{};
+  return `<div style="padding:22px;max-width:860px">
+  <div class="phd"><h2>🧱 Vật liệu & Bề mặt xử lý</h2><p>Material specification, surface treatment, coating standards</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i r">🧱</div><span class="sc-tt">VẬT LIỆU CƠ BẢN</span></div></div>
+    <div class="sc-b">
+      <div class="fg fg2" style="gap:12px">
+        <div class="fl"><label>Vật liệu cơ bản</label>
+          <select ${ii('materialData.base')}>
+            <option value="">-- Chọn vật liệu --</option>
+            ${['Thép mạ kẽm nhúng nóng (HDG)','Thép mạ kẽm điện phân','Thép mạ kẽm Z275 (S280GD+Z275)','Thép không gỉ SUS304','Thép không gỉ SUS316','Nhôm hợp kim 6061-T6','Nhôm hợp kim 6063-T5','Nhôm hợp kim 5052','Inox 304','Inox 316L','Đồng','Nhựa ABS','Nhựa PP','Nhựa PA66+GF30','Composite FRP','Khác'].map(v=>`<option value="${v}" ${md2.base===v?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+        <div class="fl"><label>Độ dày vật liệu</label><input value="${esc(md2.thickness||'')}" ${ii('materialData.thickness')} placeholder="vd: 1.0 mm, 1.2 mm, 1.5 mm"></div>
+        <div class="fl"><label>Tiêu chuẩn vật liệu / Mác thép</label><input value="${esc(md2.grade||'')}" ${ii('materialData.grade')} placeholder="vd: ASTM A653, JIS G3302, EN 10346"></div>
+        <div class="fl"><label>Nhà cung cấp vật liệu</label><input value="${esc(md2.supplier||'')}" ${ii('materialData.supplier')} placeholder="vd: Hòa Phát, POSCO, Nippon Steel..."></div>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i g">🎨</div><span class="sc-tt">XỬ LÝ BỀ MẶT & SƠN</span></div></div>
+    <div class="sc-b">
+      <div class="fg fg2" style="gap:12px">
+        <div class="fl"><label>Phương pháp xử lý bề mặt</label>
+          <select ${ii('materialData.surface')}>
+            <option value="">-- Chọn phương pháp --</option>
+            ${['Sơn tĩnh điện (Powder coating)','Sơn nước (Liquid painting)','Sơn Epoxy','Mạ kẽm nhúng nóng (HDG)','Mạ kẽm điện phân','Anodize (cho nhôm)','Anodize cứng (Hard anodize)','Không xử lý (Raw)','Khác'].map(v=>`<option value="${v}" ${md2.surface===v?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+        <div class="fl"><label>Màu sắc tiêu chuẩn (RAL)</label><input value="${esc(md2.color||'RAL 9010')}" ${ii('materialData.color')} placeholder="RAL 9010 (Trắng tinh), RAL 9003, RAL 7016..."></div>
+        <div class="fl"><label>Độ dày lớp sơn / mạ</label><input value="${esc(md2.coatThick||'')}" ${ii('materialData.coatThick')} placeholder="vd: 60–80 μm, ≥45 μm"></div>
+        <div class="fl"><label>Độ bền màu</label><input value="${esc(md2.colorDur||'')}" ${ii('materialData.colorDur')} placeholder="vd: Trên 5 năm, ASTM D2244"></div>
+        <div class="fl"><label>Nhà sản xuất sơn / hóa chất</label><input value="${esc(md2.paintBrand||'')}" ${ii('materialData.paintBrand')} placeholder="vd: Jotun, Akzo Nobel, Nippon Paint..."></div>
+        <div class="fl"><label>Kiểm tra bề mặt theo tiêu chuẩn</label><input value="${esc(md2.surfaceStd||'')}" ${ii('materialData.surfaceStd')} placeholder="vd: ASTM D3359, ISO 2409, TCVN 9007"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i a">🔩</div><span class="sc-tt">CÁC BỘ PHẬN & VẬT LIỆU CHI TIẾT</span></div></div>
+    <div class="sc-b" style="padding:0">
+      <table class="dt">
+        <thead><tr><th>Bộ phận</th><th>Vật liệu</th><th>Tiêu chuẩn</th><th>Ghi chú</th><th></th></tr></thead>
+        <tbody>
+          ${(p.materialParts||[]).map(pt=>`<tr>
+            <td><input class="dti" value="${esc(pt.part)}" placeholder="vd: Khung, Cánh nan, Vít..." oninput="eRow('materialParts','${pt.id}','part',this.value)"></td>
+            <td><input class="dti" value="${esc(pt.mat)}" placeholder="Nhôm 6063-T5..." oninput="eRow('materialParts','${pt.id}','mat',this.value)"></td>
+            <td><input class="dti" value="${esc(pt.std)}" placeholder="JIS H4100..." oninput="eRow('materialParts','${pt.id}','std',this.value)" style="color:var(--c3)"></td>
+            <td><input class="dti" value="${esc(pt.note)}" placeholder="Ghi chú..." style="color:var(--c3)" oninput="eRow('materialParts','${pt.id}','note',this.value)"></td>
+            <td><button class="dbtn" onclick="dRow('materialParts','${pt.id}')">✕</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <button class="addr" onclick="aRow('materialParts')">＋ Thêm bộ phận</button>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: DRAWINGS
+// ============================================================
+function rDrawings(p){
+  const rows=(p.drawings||[]).map(d=>`<tr>
+    <td><select style="border:none;background:transparent;color:var(--c2);font-size:11px;outline:none;font-family:var(--fm)" onchange="eRow('drawings','${d.id}','type',this.value)">${['GA','Detail','Assembly','3D Model','Schematic','Exploded View','Installation'].map(v=>`<option ${d.type===v?'selected':''}>${v}</option>`).join('')}</select></td>
+    <td><input class="dti" value="${esc(d.name)}" placeholder="Tên bản vẽ..." oninput="eRow('drawings','${d.id}','name',this.value)"></td>
+    <td><input class="dti" value="${esc(d.no)}" placeholder="DWG-001" oninput="eRow('drawings','${d.id}','no',this.value)" style="font-family:var(--fm);font-size:10px;width:90px;color:var(--c3)"></td>
+    <td><input class="dti" value="${esc(d.rev)}" style="width:36px;text-align:center;font-family:var(--fm)" oninput="eRow('drawings','${d.id}','rev',this.value)"></td>
+    <td><input type="date" value="${esc(d.date)}" style="border:none;background:transparent;color:var(--c3);font-size:10.5px;outline:none;font-family:var(--fm)" onchange="eRow('drawings','${d.id}','date',this.value)"></td>
+    <td><select style="border:none;background:transparent;font-size:10px;outline:none;font-family:var(--fm)" onchange="eRow('drawings','${d.id}','status',this.value)">${['IFR','IFC','AsBuilt','Superseded','Archive'].map(v=>`<option ${d.status===v?'selected':''}>${v}</option>`).join('')}</select></td>
+    <td><input class="dti" value="${esc(d.url)}" placeholder="Link URL..." style="color:var(--blue);font-size:10px" oninput="eRow('drawings','${d.id}','url',this.value)"></td>
+    <td><button class="dbtn" onclick="dRow('drawings','${d.id}')">✕</button></td>
+  </tr>`).join('');
+  return `<div style="padding:22px;max-width:940px">
+  <div class="phd"><h2>📐 Bản vẽ & CAD</h2><p>Drawing register — GA, detail, assembly, 3D models, CAD files</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">📐</div><span class="sc-tt">DRAWING REGISTER · ${(p.drawings||[]).length}</span></div><button class="btn sm r" onclick="aRow('drawings')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.drawings||[]).length?`<div class="emp" style="padding:28px"><div class="emp-i" style="font-size:32px;opacity:.25">📐</div><div class="emp-h" style="font-size:13px">Chưa có bản vẽ</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>Loại</th><th>Tên bản vẽ</th><th>Số BV</th><th>Rev</th><th>Ngày</th><th>Status</th><th>Link</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('drawings')">＋ Thêm bản vẽ</button>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: PROCESS
+// ============================================================
+function rProcess(p){
+  const steps=(p.process||[]).map((s,i)=>`<div class="step-c">
+    <div class="step-h">
+      <div class="step-n">${i+1}</div>
+      <input class="step-ti" value="${esc(s.title)}" placeholder="Tên bước quy trình..." oninput="eRow('process','${s.id}','title',this.value)">
+      <span style="font-family:var(--fm);font-size:9px;color:var(--c4);margin-right:8px">${s.time||''}</span>
+      <button class="dbtn" onclick="dRow('process','${s.id}')">✕</button>
+    </div>
+    <div class="step-b">
+      <div class="fg fg4" style="margin-bottom:11px">
+        <div class="fl"><label>Máy / Thiết bị</label><input value="${esc(s.machine)}" placeholder="Máy cắt CNC, máy uốn..." oninput="eRow('process','${s.id}','machine',this.value)"></div>
+        <div class="fl"><label>Thời gian</label><input value="${esc(s.time)}" placeholder="15 phút" oninput="eRow('process','${s.id}','time',this.value)"></div>
+        <div class="fl"><label>Nhân công</label><input value="${esc(s.worker)}" placeholder="1 KTV bậc 3" oninput="eRow('process','${s.id}','worker',this.value)"></div>
+        <div class="fl"><label>Kiểm tra tại bước</label><input value="${esc(s.check||'')}" placeholder="Thước, jig..." oninput="eRow('process','${s.id}','check',this.value)"></div>
+      </div>
+      <div class="fg fg2" style="gap:11px">
+        <div class="fl"><label>Mô tả thao tác chi tiết</label><textarea rows="2" placeholder="Mô tả từng bước thao tác..." oninput="eRow('process','${s.id}','desc',this.value)">${esc(s.desc)}</textarea></div>
+        <div class="fl"><label>Yêu cầu an toàn / Lưu ý</label><textarea rows="2" placeholder="BHLĐ, cảnh báo nguy hiểm..." oninput="eRow('process','${s.id}','safety',this.value)">${esc(s.safety||'')}</textarea></div>
+      </div>
+    </div>
+  </div>`).join('');
+  return `<div style="padding:22px;max-width:900px">
+  <div class="phd"><h2>🏭 Quy trình sản xuất</h2><p>SOP — Standard Operating Procedure</p></div>
+  ${steps}
+  <button class="astep" onclick="aRow('process')">＋ Thêm bước quy trình</button>
+  </div>`;
+}
+
+// ============================================================
+// TAB: BOM
+// ============================================================
+function rBOM(p){
+  const rows=(p.bom||[]).map((b,i)=>`<tr>
+    <td style="font-family:var(--fm);font-size:8.5px;color:var(--c4)">${i+1}</td>
+    <td><input class="dti" value="${esc(b.code||'')}" placeholder="Mã VT..." oninput="eRow('bom','${b.id}','code',this.value)" style="font-family:var(--fm);font-size:10px;width:85px;color:var(--c3)"></td>
+    <td><input class="dti" value="${esc(b.name)}" placeholder="Tên vật tư..." oninput="eRow('bom','${b.id}','name',this.value)"></td>
+    <td><input class="dti" type="number" value="${b.qty||1}" style="width:50px;text-align:center;font-family:var(--fm)" oninput="eRow('bom','${b.id}','qty',this.value)"></td>
+    <td><input class="dti" value="${esc(b.unit)}" style="width:50px;color:var(--c3);font-family:var(--fm)" oninput="eRow('bom','${b.id}','unit',this.value)"></td>
+    <td><input class="dti" value="${esc(b.spec)}" placeholder="Thông số kỹ thuật..." style="color:var(--c3)" oninput="eRow('bom','${b.id}','spec',this.value)"></td>
+    <td><input class="dti" value="${esc(b.supplier||'')}" placeholder="Nhà CC..." style="color:var(--c3)" oninput="eRow('bom','${b.id}','supplier',this.value)"></td>
+    <td><input class="dti" value="${esc(b.note||'')}" placeholder="Ghi chú..." style="color:var(--c3)" oninput="eRow('bom','${b.id}','note',this.value)"></td>
+    <td><button class="dbtn" onclick="dRow('bom','${b.id}')">✕</button></td>
+  </tr>`).join('');
+  return `<div style="padding:22px;max-width:980px">
+  <div class="phd"><h2>🔩 Danh sách vật tư (BOM)</h2><p>Bill of Materials — vật tư để sản xuất 1 đơn vị sản phẩm</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i a">🔩</div><span class="sc-tt">BILL OF MATERIALS · ${(p.bom||[]).length} items</span></div><button class="btn sm r" onclick="aRow('bom')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.bom||[]).length?`<div class="emp" style="padding:28px"><div class="emp-i" style="font-size:32px;opacity:.25">🔩</div><div class="emp-h" style="font-size:13px">Chưa có vật tư</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>#</th><th>Mã VT</th><th>Tên vật tư</th><th>SL</th><th>ĐV</th><th>Mô tả / Thông số</th><th>Nhà cung cấp</th><th>Ghi chú</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('bom')">＋ Thêm vật tư</button>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: QC
+// ============================================================
+function rQC(p){
+  const rows=(p.qc||[]).map((q,i)=>`<tr>
+    <td style="font-family:var(--fm);font-size:8.5px;color:var(--c4)">${i+1}</td>
+    <td><input class="dti" value="${esc(q.criteria)}" placeholder="Tên tiêu chí..." oninput="eRow('qc','${q.id}','criteria',this.value)"></td>
+    <td><input class="dti" value="${esc(q.spec)}" placeholder="≥ 500 Pa, RAL 9010..." style="color:var(--c3)" oninput="eRow('qc','${q.id}','spec',this.value)"></td>
+    <td><input class="dti" value="${esc(q.method)}" placeholder="Đo bằng áp kế..." style="color:var(--c3)" oninput="eRow('qc','${q.id}','method',this.value)"></td>
+    <td><input class="dti" value="${esc(q.freq||'')}" placeholder="100%, Mẫu 5%..." style="color:var(--c3)" oninput="eRow('qc','${q.id}','freq',this.value)"></td>
+    <td><select style="border:none;background:transparent;font-size:10.5px;outline:none;font-family:var(--fm);color:${q.result==='pass'?'var(--green)':q.result==='fail'?'var(--red)':'var(--amber)'}" onchange="eRow('qc','${q.id}','result',this.value)">
+      <option value="pass" ${q.result==='pass'?'selected':''}>✅ PASS</option>
+      <option value="fail" ${q.result==='fail'?'selected':''}>❌ FAIL</option>
+      <option value="na" ${q.result==='na'?'selected':''}>— N/A</option>
+    </select></td>
+    <td><button class="dbtn" onclick="dRow('qc','${q.id}')">✕</button></td>
+  </tr>`).join('');
+  return `<div style="padding:22px;max-width:980px">
+  <div class="phd"><h2>✅ QC / Kiểm định chất lượng</h2><p>Quality control checklist — tiêu chuẩn nghiệm thu đầu ra</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn sm" onclick="addQCPreset()">＋ Preset QC cơ bản</button>
+    <button class="btn sm r" onclick="aRow('qc')">＋ Thêm tiêu chí</button>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i g">✅</div><span class="sc-tt">QC CHECKLIST · ${(p.qc||[]).length} tiêu chí</span></div><button class="btn sm" onclick="aRow('qc')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.qc||[]).length?`<div class="emp" style="padding:28px"><div class="emp-i" style="font-size:32px;opacity:.25">✅</div><div class="emp-h" style="font-size:13px">Chưa có tiêu chí QC</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>#</th><th>Tiêu chí kiểm tra</th><th>Yêu cầu kỹ thuật</th><th>Phương pháp kiểm tra</th><th>Tần suất</th><th>Kết quả</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('qc')">＋ Thêm tiêu chí QC</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">📝</div><span class="sc-tt">GHI CHÚ QC CHUNG</span></div></div>
+    <div class="sc-b"><div class="fl"><label>Ghi chú bổ sung</label><textarea rows="3" ${ii('qcNotes')} placeholder="Ghi chú về điều kiện kiểm tra, thiết bị đo, phòng thử nghiệm...">${esc(p.qcNotes||'')}</textarea></div></div>
+  </div>
+  </div>`;
+}
+function addQCPreset(){
+  const p=DB.products[NAV.prod];if(!p)return;if(!p.qc)p.qc=[];
+  const items=[
+    {criteria:'Kích thước ngoài',spec:'±1mm (L≤300), ±2mm (L>300)',method:'Thước kẹp, thước thép',freq:'100%'},
+    {criteria:'Độ thẳng / phẳng mặt',spec:'≤1mm/m',method:'Thước cân bằng, bàn phẳng',freq:'Mẫu 10%'},
+    {criteria:'Chất lượng mối hàn',spec:'Không rỗ, không nứt, đều',method:'Kiểm tra ngoại quan',freq:'100%'},
+    {criteria:'Độ bám dính lớp sơn',spec:'Cấp 0-1 theo ISO 2409',method:'Test cross-cut ASTM D3359',freq:'Mẫu 5%'},
+    {criteria:'Màu sắc sơn',spec:'ΔE ≤ 1.5 so với RAL tiêu chuẩn',method:'Máy đo màu spectrophotometer',freq:'Mẫu 5%'},
+    {criteria:'Độ dày lớp sơn',spec:'≥60 μm',method:'Máy đo độ dày lớp phủ',freq:'Mẫu 10%'},
+    {criteria:'Chuyển động cánh nan',spec:'Trơn, không kẹt, góc 0°–45°',method:'Kiểm tra thủ công',freq:'100%'},
+    {criteria:'Đóng gói / nhãn mác',spec:'Đúng quy cách, không móp méo',method:'Kiểm tra ngoại quan',freq:'100%'},
+  ];
+  items.forEach(item=>{p.qc.push({id:'r'+uid(),criteria:item.criteria,spec:item.spec,method:item.method,freq:item.freq,result:'na'});});
+  save();rTab();toast('✅ Đã thêm preset QC cơ bản','ok');
+}
+
+// ============================================================
+// TAB: CERT & STANDARDS
+// ============================================================
+function rCert(p){
+  return `<div style="padding:22px;max-width:860px">
+  <div class="phd"><h2>🏅 Chứng chỉ & Tiêu chuẩn</h2><p>Certifications, testing standards, compliance documentation</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i p">📋</div><span class="sc-tt">TIÊU CHUẨN ÁP DỤNG</span></div><button class="btn sm r" onclick="aRow('standards')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.standards||[]).length?`<div class="emp" style="padding:24px"><div class="emp-i" style="font-size:28px;opacity:.25">📋</div><div class="emp-h" style="font-size:13px">Chưa có tiêu chuẩn</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>Mã tiêu chuẩn</th><th>Tên đầy đủ</th><th>Phiên bản/Năm</th><th>Phạm vi áp dụng</th><th></th></tr></thead>
+        <tbody>${(p.standards||[]).map(s=>`<tr>
+          <td><input class="dti" value="${esc(s.code)}" placeholder="SMACNA, ASHRAE 70..." oninput="eRow('standards','${s.id}','code',this.value)" style="font-family:var(--fm);font-weight:600;width:110px"></td>
+          <td><input class="dti" value="${esc(s.name)}" placeholder="Tên đầy đủ tiêu chuẩn..." oninput="eRow('standards','${s.id}','name',this.value)"></td>
+          <td><input class="dti" value="${esc(s.year)}" placeholder="2022" oninput="eRow('standards','${s.id}','year',this.value)" style="width:60px;font-family:var(--fm);color:var(--c3)"></td>
+          <td><input class="dti" value="${esc(s.scope)}" placeholder="Phạm vi áp dụng..." style="color:var(--c3)" oninput="eRow('standards','${s.id}','scope',this.value)"></td>
+          <td><button class="dbtn" onclick="dRow('standards','${s.id}')">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('standards')">＋ Thêm tiêu chuẩn</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i g">🏅</div><span class="sc-tt">CHỨNG CHỈ & CHỨNG NHẬN</span></div><button class="btn sm r" onclick="aRow('certs')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      ${!(p.certs||[]).length?`<div class="emp" style="padding:24px"><div class="emp-i" style="font-size:28px;opacity:.25">🏅</div><div class="emp-h" style="font-size:13px">Chưa có chứng chỉ</div></div>`:''}
+      <table class="dt">
+        <thead><tr><th>Tên chứng chỉ</th><th>Cơ quan cấp</th><th>Số chứng nhận</th><th>Hiệu lực đến</th><th>Link/File</th><th></th></tr></thead>
+        <tbody>${(p.certs||[]).map(c=>`<tr>
+          <td><input class="dti" value="${esc(c.name)}" placeholder="UL, CE, ISO 9001..." oninput="eRow('certs','${c.id}','name',this.value)"></td>
+          <td><input class="dti" value="${esc(c.issuer)}" placeholder="UL LLC, TÜV, QUATEST..." oninput="eRow('certs','${c.id}','issuer',this.value)" style="color:var(--c3)"></td>
+          <td><input class="dti" value="${esc(c.certNo)}" placeholder="Số chứng nhận..." oninput="eRow('certs','${c.id}','certNo',this.value)" style="font-family:var(--fm);color:var(--c3);font-size:10px"></td>
+          <td><input type="date" value="${esc(c.expiry)}" style="border:none;background:transparent;color:var(--c3);font-size:10.5px;outline:none;font-family:var(--fm)" onchange="eRow('certs','${c.id}','expiry',this.value)"></td>
+          <td><input class="dti" value="${esc(c.url)}" placeholder="Link..." style="color:var(--blue);font-size:10px" oninput="eRow('certs','${c.id}','url',this.value)"></td>
+          <td><button class="dbtn" onclick="dRow('certs','${c.id}')">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('certs')">＋ Thêm chứng chỉ</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">🔬</div><span class="sc-tt">BÁO CÁO THỬ NGHIỆM</span></div><button class="btn sm r" onclick="aRow('testReports')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      <table class="dt">
+        <thead><tr><th>Tên báo cáo</th><th>Phòng thử nghiệm</th><th>Ngày</th><th>Kết quả</th><th>Link</th><th></th></tr></thead>
+        <tbody>${(p.testReports||[]).map(r=>`<tr>
+          <td><input class="dti" value="${esc(r.name)}" placeholder="Tên báo cáo..." oninput="eRow('testReports','${r.id}','name',this.value)"></td>
+          <td><input class="dti" value="${esc(r.lab)}" placeholder="QUATEST, Viện KH..." style="color:var(--c3)" oninput="eRow('testReports','${r.id}','lab',this.value)"></td>
+          <td><input type="date" value="${esc(r.date)}" style="border:none;background:transparent;color:var(--c3);font-size:10.5px;outline:none;font-family:var(--fm)" onchange="eRow('testReports','${r.id}','date',this.value)"></td>
+          <td><select style="border:none;background:transparent;font-size:10.5px;outline:none" onchange="eRow('testReports','${r.id}','result',this.value)"><option ${r.result==='pass'?'selected':''}>PASS</option><option ${r.result==='fail'?'selected':''}>FAIL</option><option ${r.result==='pending'?'selected':''}>PENDING</option></select></td>
+          <td><input class="dti" value="${esc(r.url)}" placeholder="Link..." style="color:var(--blue);font-size:10px" oninput="eRow('testReports','${r.id}','url',this.value)"></td>
+          <td><button class="dbtn" onclick="dRow('testReports','${r.id}')">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('testReports')">＋ Thêm báo cáo thử nghiệm</button>
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: INSTALL & MAINTENANCE
+// ============================================================
+function rInstall(p){
+  return `<div style="padding:22px;max-width:860px">
+  <div class="phd"><h2>🔨 Lắp đặt & Bảo trì</h2><p>Installation guide, maintenance schedule, tools required</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i r">🔨</div><span class="sc-tt">HƯỚNG DẪN LẮP ĐẶT</span></div></div>
+    <div class="sc-b">
+      <div class="fl"><label>Quy trình lắp đặt</label>
+        <textarea rows="6" ${ii('installGuide')} placeholder="1. Kiểm tra kích thước lỗ mở trần/tường trước khi lắp đặt&#10;2. Đặt miệng gió vào lỗ mở, căn chỉnh cho thẳng&#10;3. Bắt vít cố định vào khung trần&#10;4. Kết nối cổ nối với ống gió&#10;5. Điều chỉnh cánh nan theo hướng thiết kế&#10;6. Kiểm tra rò rỉ và lưu lượng...">${esc(p.installGuide||'')}</textarea>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i a">⚠️</div><span class="sc-tt">CẢNH BÁO & LƯU Ý AN TOÀN</span></div><button class="btn sm r" onclick="aRow('warnings')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      <table class="dt">
+        <thead><tr><th>Mức độ</th><th>Nội dung cảnh báo</th><th></th></tr></thead>
+        <tbody>${(p.warnings||[]).map(w=>`<tr>
+          <td><select style="border:none;background:transparent;font-size:10.5px;outline:none;color:${w.level==='danger'?'var(--red)':w.level==='warning'?'var(--amber)':'var(--blue)'}" onchange="eRow('warnings','${w.id}','level',this.value)">
+            <option value="info" ${w.level==='info'?'selected':''}>ℹ️ Lưu ý</option>
+            <option value="warning" ${w.level==='warning'?'selected':''}>⚠️ Cảnh báo</option>
+            <option value="danger" ${w.level==='danger'?'selected':''}>🚫 Nguy hiểm</option>
+          </select></td>
+          <td><input class="dti" value="${esc(w.text)}" placeholder="Nội dung cảnh báo..." oninput="eRow('warnings','${w.id}','text',this.value)"></td>
+          <td><button class="dbtn" onclick="dRow('warnings','${w.id}')">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('warnings')">＋ Thêm cảnh báo</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">🔧</div><span class="sc-tt">DỤNG CỤ & VẬT TƯ LẮP ĐẶT</span></div><button class="btn sm r" onclick="aRow('tools')">＋ Thêm</button></div>
+    <div class="sc-b" style="padding:0">
+      <table class="dt">
+        <thead><tr><th>Tên dụng cụ / vật tư</th><th>Quy cách</th><th>Số lượng</th><th></th></tr></thead>
+        <tbody>${(p.tools||[]).map(t=>`<tr>
+          <td><input class="dti" value="${esc(t.name)}" placeholder="Tua vít, cờ lê, thước..." oninput="eRow('tools','${t.id}','name',this.value)"></td>
+          <td><input class="dti" value="${esc(t.spec||'')}" placeholder="Đầu Philips #2, M6..." style="color:var(--c3)" oninput="eRow('tools','${t.id}','spec',this.value)"></td>
+          <td><input class="dti" value="${esc(t.qty||'')}" placeholder="1 cái" style="width:70px;font-family:var(--fm)" oninput="eRow('tools','${t.id}','qty',this.value)"></td>
+          <td><button class="dbtn" onclick="dRow('tools','${t.id}')">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <button class="addr" onclick="aRow('tools')">＋ Thêm dụng cụ</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i g">📅</div><span class="sc-tt">LỊCH BẢO TRÌ ĐỊNH KỲ</span></div></div>
+    <div class="sc-b"><div class="fl"><label>Kế hoạch bảo trì</label>
+      <textarea rows="4" ${ii('maintenanceSchedule')} placeholder="Hàng tháng: Kiểm tra và vệ sinh cánh nan&#10;Hàng quý: Kiểm tra độ bám của vít cố định&#10;Hàng năm: Kiểm tra lớp sơn, thay thế nếu có bong tróc&#10;Khi cần: Tra dầu mỡ cho cơ cấu điều chỉnh...">${esc(p.maintenanceSchedule||'')}</textarea>
+    </div></div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// TAB: MEDIA
+// ============================================================
+function rMedia(p){
+  return `<div style="padding:22px;max-width:860px">
+  <div class="phd"><h2>📷 Media & Hình ảnh</h2><p>Product photos, 3D renders, installation photos</p></div>
+  <div class="sc">
+    <div class="sc-hd"><div class="sc-hl"><div class="sc-i b">📷</div><span class="sc-tt">THƯ VIỆN ẢNH · ${(p.media||[]).length} files</span></div></div>
+    <div class="sc-b">
+      <label class="uz">
+        <input type="file" accept="image/*" multiple onchange="upMedia(this)">
+        <span style="font-size:24px;color:var(--c3)">📤</span>
+        <span style="font-size:12.5px;font-weight:500;color:var(--c3)">Kéo thả hoặc click để upload ảnh</span>
+        <span style="font-family:var(--fm);font-size:10px;color:var(--c4)">PNG · JPG · WEBP · GIF</span>
+      </label>
+      ${(p.media||[]).length?`<div class="mgrid" style="margin-top:14px">${(p.media||[]).map((src,i)=>`<div class="mi"><img src="${src}" alt=""><button class="mdl" onclick="dMedia(${i})">✕</button></div>`).join('')}</div>`:''}
+    </div>
+  </div>
+  </div>`;
+}
+
+// ============================================================
+// CRUD HELPERS
+// ============================================================
+function aRow(t){
+  const p=DB.products[NAV.prod];if(!p)return;if(!p[t])p[t]=[];
+  const id='r'+uid();
+  if(t==='specs') p.specs.push({id,group:'',param:'',value:'',unit:'',note:''});
+  else if(t==='dims') p.dims.push({id,name:'',nom:'',min:'',max:'',unit:'mm',note:''});
+  else if(t==='materialParts') p.materialParts.push({id,part:'',mat:'',std:'',note:''});
+  else if(t==='drawings') p.drawings.push({id,type:'GA',name:'',no:'',rev:'A',date:new Date().toISOString().slice(0,10),status:'IFR',url:''});
+  else if(t==='process') p.process.push({id,step:p.process.length+1,title:'',desc:'',machine:'',time:'',worker:'',check:'',safety:''});
+  else if(t==='bom') p.bom.push({id,code:'',name:'',qty:1,unit:'cái',spec:'',supplier:'',note:''});
+  else if(t==='qc') p.qc.push({id,criteria:'',spec:'',method:'',freq:'100%',result:'na'});
+  else if(t==='standards') { if(!p.standards)p.standards=[]; p.standards.push({id,code:'',name:'',year:'',scope:''});}
+  else if(t==='certs') { if(!p.certs)p.certs=[]; p.certs.push({id,name:'',issuer:'',certNo:'',expiry:'',url:''});}
+  else if(t==='testReports') { if(!p.testReports)p.testReports=[]; p.testReports.push({id,name:'',lab:'',date:'',result:'pending',url:''});}
+  else if(t==='warnings') { if(!p.warnings)p.warnings=[]; p.warnings.push({id,level:'warning',text:''});}
+  else if(t==='tools') { if(!p.tools)p.tools=[]; p.tools.push({id,name:'',spec:'',qty:''});}
+  save();rTab();
+}
+function dRow(t,id){
+  const p=DB.products[NAV.prod];if(!p||!p[t])return;
+  p[t]=p[t].filter(r=>r.id!==id);
+  save();rTab();
+}
+function eRow(t,id,k,v){
+  const p=DB.products[NAV.prod];if(!p||!p[t])return;
+  const r=p[t].find(r=>r.id===id);if(r)r[k]=v;save();
+}
+function upMedia(inp){
+  const p=DB.products[NAV.prod];if(!p)return;if(!p.media)p.media=[];
+  Array.from(inp.files).forEach(f=>{const r=new FileReader();r.onload=ev=>{p.media.push(ev.target.result);save();rTab();if(ATAB==='overview')rTab();};r.readAsDataURL(f);});
+}
+function dMedia(i){
+  const p=DB.products[NAV.prod];if(!p||!p.media)return;
+  p.media.splice(i,1);save();rTab();
+}
+
+// ============================================================
+// AI PANEL
+// ============================================================
+function toggleAI(){
+  AI_OPEN=!AI_OPEN;
+  document.getElementById('aip').classList.toggle('open',AI_OPEN);
+  const b=document.getElementById('ai-tb');
+  b.textContent=AI_OPEN?'✕ Đóng AI':'🤖 AI Nhập liệu';
+  b.className='tb-b '+(AI_OPEN?'off':'pri');
+  if(AI_OPEN&&!document.getElementById('a-msgs').children.length){
+    addMsg('ai',`Xin chào! Tôi là **NSCA AI Ingestion Engine** 🤖\n\nHỗ trợ phân tích 4 loại dữ liệu:\n• **Catalog PDF** — paste text từ catalog\n• **Excel/Table** — copy bảng thông số\n• **Email/Word** — paste nội dung tài liệu\n• **Text thông số** — nhập trực tiếp\n\nChọn **sản phẩm mục tiêu** bên dưới rồi paste nội dung để tôi tự phân tích và điền vào đúng hạng mục.`);
+  }
+}
+function setAT(t){
+  AI_TAB=t;
+  document.getElementById('at0').classList.toggle('on',t==='ingest');
+  document.getElementById('at1').classList.toggle('on',t==='chat');
+  document.getElementById('atw').style.display=t==='ingest'?'':'none';
+  document.getElementById('aht').style.display=t==='ingest'?'':'none';
+  document.getElementById('asnd').textContent=t==='ingest'?'🚀 Phân tích & Nhập liệu':'💬 Gửi';
+  document.getElementById('ata').placeholder=t==='ingest'?'Paste nội dung catalog PDF, bảng Excel, email kỹ thuật hoặc thông số sản phẩm...':'Hỏi về sản phẩm, thông số kỹ thuật, quy trình sản xuất...';
+}
+function rAChips(){
+  const ps=allPs().slice(0,10);
+  let h=ps.map(p=>`<div class="a-chip ${AI_TGT===p.id?'on':''}" onclick="selTgt('${p.id}')">${p.name.length>22?p.name.slice(0,22)+'…':p.name}</div>`).join('');
+  h+=`<div class="a-chip a-chip-new" onclick="showNpForm()">＋ Tạo sản phẩm mới</div>`;
+  document.getElementById('a-chips').innerHTML=h;
+  document.getElementById('a-ok').style.display=AI_TGT?'':'none';
+  const ti=document.getElementById('a-ti');const tn=document.getElementById('a-tn');
+  const p=AI_TGT?DB.products[AI_TGT]:null;
+  if(p){ti.style.display='flex';tn.textContent=p.name;}else ti.style.display='none';
+}
+function selTgt(id){AI_TGT=AI_TGT===id?null:id;rAChips();}
+function clrTgt(){AI_TGT=null;rAChips();}
+function showNpForm(){
+  document.getElementById('np-b').style.display='block';
+  const s=document.getElementById('np-i');s.innerHTML='<option value="">-- Chọn nhóm ngành --</option>'+DB.industries.map(i=>`<option value="${i.id}">${i.name}</option>`).join('');
+  document.getElementById('np-g').innerHTML='<option value="">-- Chọn nhóm sản phẩm --</option>';
+}
+function rNpG(){
+  const iid=document.getElementById('np-i').value;
+  document.getElementById('np-g').innerHTML='<option value="">-- Nhóm sản phẩm --</option>'+(DB.groups[iid]||[]).map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
+}
+function doCrProd(){
+  const name=document.getElementById('np-n').value.trim();const iid=document.getElementById('np-i').value;const gid=document.getElementById('np-g').value;
+  if(!name||!gid){toast('Vui lòng nhập tên và chọn nhóm','err');return;}
+  const p=mkP(name,'',gid,iid);DB.products[p.id]=p;save();AI_TGT=p.id;
+  document.getElementById('np-b').style.display='none';rAChips();rKPI();
+  addMsg('ai',`✅ Đã tạo sản phẩm **"${name}"**.\nBây giờ paste nội dung để tôi điền dữ liệu vào các hạng mục!`);
+}
+const HINTS={
+  cat:'Ứng dụng : Cấp/ Hồi không khí, thông gió\n\nMiệng gió nan thẳng nan chữ T Starduct làm bằng nhôm hợp kim định hình A6063-T5 diện tích thông thoáng đạt ~80%. Khung và lõi cánh được liên kết với nhau bằng chốt nhôm đồng chất. Cánh chạy song song với chiều dài của miệng gió. Các cánh có thể điều chỉnh và cách nhau 20mm từ tâm mỗi nan.\n\nSơn tĩnh điện màu tiêu chuẩn RAL9010 hoặc màu sắc theo yêu cầu thiết kế kiến trúc bằng sơn Jotun, có độ bền màu trên 5 năm.\n\nTiêu chuẩn chế tạo: Ashrea 70:2006. ASHRAE 70-2006 Standard "Method of Testing for Rating the Performance of Air Outlets and Inlets"',
+  xls:'Thông số\tGiá trị\tĐơn vị\nLưu lượng tối thiểu\t200\tCMH\nLưu lượng tối đa\t2000\tCMH\nÁp suất tĩnh\t100–500\tPa\nDiện tích thông thoáng\t~80\t%\nBước nan\t20\tmm\nChiều rộng (W)\t300–1200\tmm\nChiều cao (H)\t100–300\tmm\nTrọng lượng\t1.2–8.5\tkg',
+  mail:'...theo yêu cầu kỹ thuật dự án văn phòng TN Tower, miệng gió cần đáp ứng: lưu lượng 800-1500 CMH, áp suất tĩnh 150 Pa, vỏ nhôm hợp kim A6063-T5, sơn tĩnh điện RAL 9010, tiêu chuẩn ASHRAE 70-2006, điều chỉnh được góc cánh 0-45 độ, trọng lượng khoảng 2-4 kg...',
+  txt:'Tên: Miệng gió nan thẳng T\nVật liệu: Nhôm hợp kim A6063-T5\nLưu lượng: 200–2000 CMH\nÁp suất tĩnh: 50–500 Pa\nDiện tích thông thoáng: ~80%\nBước nan: 20mm\nMàu sơn: RAL 9010 (sơn Jotun)\nTiêu chuẩn: ASHRAE 70-2006, ADC1062\nXuất xứ: Việt Nam',
+};
+function sHint(t){document.getElementById('ata').value=HINTS[t]||'';document.getElementById('ata').focus();}
+function addMsg(role,text){
+  const w=document.getElementById('a-msgs');const d=document.createElement('div');d.className='am'+(role==='user'?' u':'');
+  d.innerHTML=`<div class="am-i ${role==='ai'?'b':'u'}">${role==='ai'?'🤖':'👤'}</div><div class="ab ${role==='ai'?'b':'u'}">${md(text)}</div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+function addLd(){const w=document.getElementById('a-msgs');const d=document.createElement('div');d.className='am';d.id='a-ld';d.innerHTML=`<div class="am-i b">🤖</div><div class="ab b"><div style="display:flex;gap:4px;align-items:center;padding:3px 0"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;w.appendChild(d);w.scrollTop=w.scrollHeight;}
+function rmLd(){const d=document.getElementById('a-ld');if(d)d.remove();}
+
+async function sendAI(){
+  const ta=document.getElementById('ata');const txt=ta.value.trim();if(!txt)return;
+  const btn=document.getElementById('asnd');ta.value='';btn.disabled=true;
+  document.getElementById('asub').textContent='ĐANG PHÂN TÍCH...';
+  addMsg('user',txt);addLd();
+  try{
+    if(AI_TAB==='ingest')await doIngest(txt);
+    else await doChat(txt);
+  }catch(e){rmLd();addMsg('ai','❌ Lỗi kết nối API. File HTML cần chạy qua server (không phải file://).\n\nChạy: `python3 -m http.server 8080` trong thư mục chứa file, rồi mở http://localhost:8080');}
+  btn.disabled=false;document.getElementById('asub').textContent=AI_TAB==='ingest'?'PASTE → PARSE → POPULATE':'PRODUCT CHAT MODE';
+}
+
+async function doIngest(txt){
+  const prod=AI_TGT?DB.products[AI_TGT]:null;
+  const pCtx=prod?`TARGET: "${prod.name}" (${prod.code})\nGroup: ${Object.values(DB.groups).flat().find(g=>g.id===prod.group)?.name||''}\nExisting: material="${prod.materialData?.base}", std="${prod.standards?.[0]?.code||''}", desc="${prod.overview?.desc?.slice(0,80)||''}"`:
+  'NO TARGET SELECTED';
+  const sys=`You are NSCA AI Ingestion Engine for MEP/HVAC/PCCC product knowledge base (Vietnam).
+Parse pasted content (catalog PDF text, Excel table, email, plain specs) and extract ALL technical data.
+${pCtx}
+
+Return ONLY valid JSON (no other text):
+{
+  "updates": {
+    "name": "", "code": "",
+    "overview.desc": "", "overview.app": "", "overview.origin": "", "overview.model": "",
+    "overview.highlights": [],
+    "specs": [{"group":"","param":"","value":"","unit":"","note":""}],
+    "dims": [{"name":"","nom":"","min":"","max":"","unit":"mm","note":""}],
+    "materialData.base": "", "materialData.surface": "", "materialData.color": "",
+    "materialData.thickness": "", "materialData.grade": "", "materialData.supplier": "",
+    "materialData.coatThick": "", "materialData.colorDur": "", "materialData.paintBrand": "",
+    "standards": [{"code":"","name":"","year":"","scope":""}],
+    "qc": [{"criteria":"","spec":"","method":"","freq":"","result":"na"}],
+    "process": [{"title":"","desc":"","machine":"","time":"","worker":"","check":"","safety":""}],
+    "bom": [{"code":"","name":"","qty":1,"unit":"","spec":"","supplier":""}],
+    "installGuide": "", "maintenanceSchedule": ""
+  },
+  "detected_type": "catalog|excel|email|specs|mixed",
+  "fields_found": [],
+  "summary": "1-sentence Vietnamese summary"
+}
+RULES: Only include fields with ACTUAL data found. Be AGGRESSIVE in extraction. Parse tabular data row by row. Extract all dimensions, specs, standards, material info mentioned.`;
+  const res=await callAPI(txt,sys,[]);rmLd();
+  let parsed;try{parsed=JSON.parse(res.replace(/```json\n?|\n?```/g,'').trim());}catch(e){addMsg('ai',res);return;}
+  const{updates={},detected_type='',fields_found=[],summary=''}=parsed;
+  const hasData=Object.keys(updates).length>0;
+  if(hasData&&prod){
+    applyUp(prod.id,updates);save();
+    if(NAV.v==='det'&&NAV.prod===prod.id)rTab();
+    const tl={catalog:'Catalog PDF',excel:'Bảng Excel',email:'Email/tài liệu',specs:'Text thông số',mixed:'Nội dung hỗn hợp'};
+    addMsg('ai',`✅ **Nhập liệu thành công!**\n\n**Loại phát hiện:** ${tl[detected_type]||detected_type}\n**Trường đã cập nhật:** ${fields_found.map(f=>`\`${f}\``).join(', ')}\n\n${summary}`);
+    toast('✅ AI đã cập nhật dữ liệu','ok');
+  }else if(hasData){
+    addMsg('ai',`📋 **Đã phân tích xong.**\n**Tìm thấy:** ${fields_found.join(', ')}\n\n${summary}\n\n⚠️ Chọn **sản phẩm mục tiêu** bên trên để tôi điền dữ liệu.`);
+  }else{
+    addMsg('ai','Không tìm thấy dữ liệu kỹ thuật. Thử click nút hint **📄 Catalog PDF** để xem ví dụ, sau đó paste nội dung tương tự.');
+  }
+}
+async function doChat(txt){
+  AI_HIST.push({role:'user',content:txt});
+  const ctx=allPs().slice(0,10).map(p=>`- ${p.name}: ${p.overview?.desc||'—'} (${p.specs?.length||0} specs, ${p.bom?.length||0} BOM items)`).join('\n');
+  const sys=`Bạn là NSCA AI Assistant, trợ lý kỹ thuật của công ty NSCA chuyên MEP/HVAC/PCCC. Trả lời tiếng Việt, ngắn gọn và chuyên nghiệp.\nSản phẩm:\n${ctx||'Chưa có dữ liệu'}`;
+  const res=await callAPI(txt,sys,AI_HIST.slice(-8));rmLd();addMsg('ai',res);AI_HIST.push({role:'assistant',content:res});
+}
+async function callAPI(userMsg,sys,hist){
+  const messages=hist&&hist.length?[...hist]:[{role:'user',content:userMsg}];
+  if(hist&&hist.length&&messages[messages.length-1].role!=='user')messages.push({role:'user',content:userMsg});
+  const r=await fetch('/api/ai',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1400,system:sys,messages})
+  });
+  const d=await r.json();if(d.error)throw new Error(d.error.message);return d.content?.[0]?.text||'Lỗi.';
+}
+function applyUp(pid,updates){
+  const p=DB.products[pid];if(!p)return;
+  Object.entries(updates).forEach(([k,v])=>{
+    if(v===undefined||v===null||v==='')return;
+    if(Array.isArray(v)&&!v.length)return;
+    if(['specs','dims','process','bom','qc','standards','certs','testReports'].includes(k)&&Array.isArray(v)){
+      if(!p[k])p[k]=[];p[k].push(...v.map(x=>({id:'r'+uid(),...x})));
+    }else if(k.includes('.')){const[a,b]=k.split('.');if(!p[a])p[a]={};if(Array.isArray(v)&&Array.isArray(p[a][b])){p[a][b]=[...(p[a][b]||[]),...v];}else p[a][b]=v;}
+    else p[k]=v;
+  });
+}
+
+// ============================================================
+// DAILY Q
+// ============================================================
+const Q_T=[
+  {f:'overview.desc',tab:'Tổng quan',fn:p=>`Mô tả ngắn gọn về sản phẩm "${p.name}"?`},
+  {f:'materialData.base',tab:'Vật liệu & Bề mặt',fn:p=>`Vật liệu cơ bản của "${p.name}" là gì? (loại vật liệu, mác thép/nhôm)`},
+  {f:'materialData.surface',tab:'Vật liệu & Bề mặt',fn:p=>`Phương pháp xử lý bề mặt của "${p.name}" là gì? (sơn tĩnh điện, mạ kẽm...)`},
+  {f:'materialData.color',tab:'Vật liệu & Bề mặt',fn:p=>`Màu sơn tiêu chuẩn của "${p.name}" là gì? (mã RAL)`},
+  {f:'overview.app',tab:'Tổng quan',fn:p=>`"${p.name}" được ứng dụng trong loại công trình và hệ thống nào?`},
+  {f:'specs-add',tab:'Thông số kỹ thuật',fn:p=>`Thông số kỹ thuật quan trọng nhất của "${p.name}"? (tên + giá trị + đơn vị)`},
+  {f:'process-add',tab:'Quy trình sản xuất',fn:p=>`Bước đầu tiên trong quy trình sản xuất "${p.name}" là gì?`},
+  {f:'bom-add',tab:'Vật tư BOM',fn:p=>`Liệt kê vật tư chính để sản xuất 1 sản phẩm "${p.name}"?`},
+  {f:'qc-add',tab:'QC / Kiểm định',fn:p=>`Tiêu chí QC quan trọng nhất của "${p.name}" và yêu cầu kỹ thuật là gì?`},
+  {f:'overview.highlights',tab:'Tổng quan',fn:p=>`Liệt kê 3 điểm nổi bật của "${p.name}"?`},
+  {f:'standards-add',tab:'Chứng chỉ & Tiêu chuẩn',fn:p=>`"${p.name}" tuân theo tiêu chuẩn nào? (mã + tên tiêu chuẩn)`},
+  {f:'installGuide',tab:'Lắp đặt & Bảo trì',fn:p=>`Mô tả các bước lắp đặt cơ bản cho "${p.name}"?`},
+];
+function genDQ(){const ps=allPs();if(!ps.length)return[];const td=new Date().toDateString();let rng=td.split('').reduce((s,c,i)=>s+c.charCodeAt(0)*(i+1),0);const rand=()=>{rng=(rng*1664525+1013904223)>>>0;return rng/4294967296;};return Array.from({length:10},()=>{const p=ps[Math.floor(rand()*ps.length)];const q=Q_T[Math.floor(rand()*Q_T.length)];return{...q,question:q.fn(p),product:p};});}
+function toggleDQ(){DQ_OPEN=!DQ_OPEN;document.getElementById('dqp').classList.toggle('open',DQ_OPEN);if(DQ_OPEN){DQ_QS=genDQ();rDQ();}}
+function rDQ(){
+  const b=document.getElementById('dq-body');const ps=allPs();
+  if(!ps.length){b.innerHTML=`<div class="dq-dn"><div class="dq-di">📦</div><div class="dq-dt">Chưa có sản phẩm</div><div class="dq-ds">Tạo sản phẩm trước để AI bắt đầu hỏi và học từ câu trả lời của bạn!</div></div>`;return;}
+  if(DQ_DONE){b.innerHTML=`<div class="dq-dn"><div class="dq-di">🎯</div><div class="dq-dt">Hoàn thành hôm nay!</div><div class="dq-ds">Đã trả lời <strong>${DQ_ANS_CNT}/${DQ_QS.length}</strong> câu. Dữ liệu đã được cập nhật vào sản phẩm tương ứng.</div><button class="btn r" style="margin-top:14px;width:100%;justify-content:center" onclick="rstDQ()">↺ Làm lại</button></div>`;return;}
+  const cur=DQ_QS[DQ_IDX];const pct=DQ_IDX/Math.max(DQ_QS.length,1)*100;
+  b.innerHTML=`<div class="dq-pg"><div class="dq-tk"><div class="dq-fi" style="width:${pct}%"></div></div><span class="dq-pt">${DQ_IDX+1}/${DQ_QS.length}</span></div>
+  <div class="dq-qb"><div class="dq-ql">CÂU HỎI ${DQ_IDX+1}</div><div class="dq-qt">${cur.question}</div>
+  <div class="dq-qm"><span class="dq-qp">📦 ${cur.product.name}</span><span class="dq-qtb">${cur.tab}</span></div></div>
+  <textarea class="dq-ans" id="dq-ans" placeholder="Nhập câu trả lời của bạn..." onkeydown="if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();subDQ()}"></textarea>
+  <div class="dq-bts"><button class="dq-sk" onclick="skipDQ()">Bỏ qua →</button><button class="dq-ok" id="dq-ok" onclick="subDQ()">✓ Xác nhận</button></div>
+  <div style="text-align:center;font-family:var(--fm);font-size:9px;color:var(--c4);margin-top:7px">Ctrl+Enter để xác nhận nhanh</div>`;
+}
+function skipDQ(){DQ_IDX++;if(DQ_IDX>=DQ_QS.length)DQ_DONE=true;rDQ();}
+function rstDQ(){DQ_IDX=0;DQ_ANS_CNT=0;DQ_DONE=false;DQ_QS=genDQ();rDQ();}
+async function subDQ(){
+  const ta=document.getElementById('dq-ans');const ans=ta.value.trim();if(!ans)return;
+  const btn=document.getElementById('dq-ok');btn.disabled=true;btn.textContent='Đang xử lý...';
+  const cur=DQ_QS[DQ_IDX];
+  try{
+    const sys=`Parse the answer to update a product field. Return ONLY JSON:
+{"field":"${cur.f}","value":<value>,"confirm":"<10-word Vietnamese confirmation>"}
+Q: "${cur.question}" | Field: "${cur.f}" | Product: "${cur.product.name}" | Answer: "${ans}"
+Rules: specs-add→{group:"",param,value,unit,note}, process-add→{title,desc,machine,time,worker,check,safety}, bom-add→{name,qty,unit,spec,supplier}, qc-add→{criteria,spec,method,freq,result:"na"}, standards-add→{code,name,year,scope}, overview.highlights→string[], installGuide→string, others→string`;
+    const res=await callAPI(ans,sys,[]);
+    const parsed=JSON.parse(res.replace(/```json\n?|\n?```/g,'').trim());
+    const{field,value,confirm}=parsed;
+    if(field&&value!==undefined){
+      const p=cur.product;const id='r'+uid();
+      if(field==='specs-add'){if(!p.specs)p.specs=[];p.specs.push({id,...value});}
+      else if(field==='process-add'){if(!p.process)p.process=[];p.process.push({id,step:(p.process?.length||0)+1,...value});}
+      else if(field==='bom-add'){if(!p.bom)p.bom=[];p.bom.push({id,...value});}
+      else if(field==='qc-add'){if(!p.qc)p.qc=[];p.qc.push({id,...value});}
+      else if(field==='standards-add'){if(!p.standards)p.standards=[];p.standards.push({id,...value});}
+      else if(field.includes('.')){const[a,b]=field.split('.');if(!p[a])p[a]={};if(Array.isArray(value)&&Array.isArray(p[a][b])){p[a][b]=[...(p[a][b]||[]),...value];}else p[a][b]=value;}
+      else p[field]=value;
+      DB.products[p.id]=p;save();
+      if(NAV.v==='det'&&NAV.prod===p.id)rTab();
+      toast('✅ '+confirm,'ok');DQ_ANS_CNT++;
+    }
+  }catch(e){toast('❌ Lỗi xử lý câu trả lời','err');}
+  DQ_IDX++;if(DQ_IDX>=DQ_QS.length)DQ_DONE=true;rDQ();rKPI();
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+let _tt;
+function toast(msg,type){const el=document.getElementById('toast');el.textContent=msg;el.className='show '+(type||'');clearTimeout(_tt);_tt=setTimeout(()=>el.className='',3200);}
+
+// ============================================================
+// INIT
+// ============================================================
+load();render();
+</script>
+</body>
+</html>
